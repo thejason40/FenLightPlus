@@ -24,8 +24,15 @@ def charts_tvshows(key_id, page_no):
 def _chart_results(key_id, media_type):
 	country, service = key_id.split(':')
 	items = get_country(country).get('services', {}).get(service, {}).get('items', [])
-	items = sorted([i for i in items if i.get('type') == type_dict[media_type] and i.get('tmdbId')], key=lambda k: k['typeRank'])
-	return {'results': [{'id': int(i['tmdbId'].split('/')[-1])} for i in items], 'page': 1, 'total_pages': 1}
+	ranked = []
+	for i in items:
+		# one malformed item shouldn't blank the whole service's list
+		try:
+			if i.get('type') != type_dict[media_type] or not i.get('tmdbId'): continue
+			ranked.append((int(i['typeRank']), int(i['tmdbId'].split('/')[-1])))
+		except (KeyError, ValueError, TypeError, AttributeError): continue
+	ranked.sort(key=lambda k: k[0])
+	return {'results': [{'id': i[1]} for i in ranked], 'page': 1, 'total_pages': 1}
 
 def _get_data(name):
 	string = 'streaming_charts_%s' % name

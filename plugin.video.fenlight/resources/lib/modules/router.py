@@ -263,9 +263,6 @@ def routing(sys):
 		if mode == 'show_text':
 			from modules.kodi_utils import show_text
 			return show_text(_get('heading'), _get('text', None), _get('file', None), _get('font_size', 'small'), _get('kodi_log', 'false') == 'true')
-		if mode == 'show_text_media':
-			from modules.kodi_utils import show_text_media
-			return show_text(_get('heading'), _get('text', None), _get('file', None), _get('meta'), {})
 	if 'settings_manager.' in mode:
 		from caches import settings_cache
 		return dispatch(settings_cache, mode.split('.')[1], params)
@@ -304,9 +301,6 @@ def routing(sys):
 		if mode == 'tmdb.set_backdrop':
 			from apis.tmdb_api import set_list_backdrop
 			return set_list_backdrop(_get('list_id', None), _get('backdrop_url', None))
-	if mode == 'set_view':
-		from modules.kodi_utils import set_view
-		return set_view(_get('view_type'))
 	if mode == 'sync_settings':
 		from caches.settings_cache import sync_settings
 		return sync_settings(params)

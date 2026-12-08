@@ -2,6 +2,7 @@
 import re
 import json
 import base64
+import hashlib
 from urllib.parse import parse_qsl, quote, urlencode
 from caches.base_cache import connect_database
 from caches.main_cache import cache_object
@@ -55,14 +56,17 @@ class EasyNewsAPI:
 	def auth_quoted(self):
 		return quote(self.auth)
 
+	def cache_tag(self):
+		return hashlib.sha256(('%s:%s' % (self.username, self.password)).encode('utf-8')).hexdigest()[:10]
+
 	def search(self, query, expiration=48):
 		url, params = self._translate_search(query)
-		string = 'EASYNEWS_SEARCH_' + urlencode(params)
+		string = 'EASYNEWS_SEARCH_%s_%s' % (self.cache_tag(), urlencode(params))
 		return cache_object(lambda u: self.base_process(self.base_get(u, params)), string, url, json=False, expiration=expiration)
 
 	def search_images(self, query, page_no=1, expiration=48):
 		url, params = self._translate_search(query, search_type='IMAGE')
-		string = 'EASYNEWS_IMAGE_SEARCH_%s' % urlencode(params)
+		string = 'EASYNEWS_IMAGE_SEARCH_%s_%s' % (self.cache_tag(), urlencode(params))
 		results = cache_object(lambda u: self.process_image_files(self.base_get(u, params), query), string, url, json=False, expiration=expiration)
 		try: results['results'] = results['results'][page_no -1]
 		except: pass
@@ -182,7 +186,6 @@ class EasyNewsAPI:
 					thumbnail = 'https://th.easynews.com/thumbnails-%s/pr-%s.jpg' % (post_hash[0:3], post_hash)
 					result = {'name': post_title,
 							  'size': size,
-							  'rawSize': item['rawSize'],
 							  'width': int(item['width']),
 							  'rawSize': size,
 							  'url_dl': url_dl,

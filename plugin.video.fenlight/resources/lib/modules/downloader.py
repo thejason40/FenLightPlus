@@ -55,15 +55,18 @@ def runner(params):
 		image = meta.get('poster') or poster_empty
 		default_name = '%s (%s)' % (clean_file_name(get_title(meta)), get_year(meta))
 		default_foldername = kodi_dialog().input('Title', defaultt=default_name)
+		if not default_foldername:  # empty input is a cancel, not "use the default"
+			if tb_cleanup: delete_pack_transfer(debrid_function, debrid_files[0]['link'])
+			return notification('Cancelled', 2500)
 		multi_downloads = []
 		multi_downloads_append = multi_downloads.append
 		for item in chosen_list:
+			item['default_foldername'] = default_foldername
 			if show_package:
 				season = find_season_in_release_title(item['pack_files']['filename'])
 				if season:
 					meta['season'] = season
 					item['meta'] = json.dumps(meta)
-					item['default_foldername'] = default_foldername
 			multi_downloads_append((Thread(target=Downloader(item).run), clean_file_name(item['pack_files']['filename'])))
 		download_threads_manager(multi_downloads, image)
 		if tb_cleanup:
@@ -104,6 +107,14 @@ def get_title(meta):
 
 def get_year(meta):
 	return meta.get('custom_year', None) or meta.get('year')
+
+def file_stem(path):
+	return os.path.splitext(path)[0].split('/')[-1]
+
+class WriteFailed(Exception): pass
+
+def write_chunk(f, data):
+	if f.write(data) is False: raise WriteFailed('write failed')
 
 def get_season(meta):
 		season = meta.get('custom_season', None) or meta.get('season')
@@ -255,6 +266,8 @@ class Downloader:
 			if self.action == 'meta.single': folder_rootname = kodi_dialog().input('Title', defaultt=default_name)
 			else: folder_rootname = self.params_get('default_foldername', default_name)
 			if not folder_rootname: return False
+			folder_rootname = folder_rootname.translate({ord(c): None for c in r':*?"<>|'}).strip(' .')  # '?' made Windows refuse the folder; final_name already drops these
+			if not folder_rootname: return False
 			if self.media_type == 'episode':
 				inter = os.path.join(self.down_folder, folder_rootname)
 				make_directory(inter)
@@ -268,20 +281,20 @@ class Downloader:
 		if self.final_name: final_name = self.final_name
 		elif self.action == 'meta.pack':
 			name = self.params_get('pack_files')['filename']
-			final_name = os.path.splitext(urlparse(name).path)[0].split('/')[-1]
+			final_name = file_stem(name)
 		elif self.action == 'image':
 			final_name = self.title
 		else:
 			name_url = unquote(self.url)
 			file_name = clean_title(name_url.split('/')[-1])
 			if clean_title(self.title).lower() in file_name.lower():
-				final_name = os.path.splitext(urlparse(name_url).path)[0].split('/')[-1]
+				final_name = file_stem(unquote(urlparse(self.url).path))
 			elif self.name:
 				base, ext = os.path.splitext(self.name)
 				if ext[1:].lower() not in video_extensions: base = self.name  # keep dotted release titles whole
 				final_name = base.translate({ord(c): None for c in r'\/:*?"<>|'}).strip('.')
 			else:
-				final_name = os.path.splitext(urlparse(name_url).path)[0].split('/')[-1]
+				final_name = file_stem(unquote(urlparse(self.url).path))
 		self.final_name = safe_string(remove_accents(final_name))
 
 	def get_extension(self):
@@ -314,9 +327,19 @@ class Downloader:
 		return True
 
 	def start_download(self):
+		f = open_file(self.final_destination, 'w')
+		try: status = self.download_loop(f)
+		except Exception as e:
+			kodi_utils.logger('fenlight.downloader', 'download failed: %s' % e)
+			status = 'failed'
+		try: f.close()
+		except: pass
+		if status != 'success': kodi_utils.delete_file(self.final_destination)
+		return self.finish_download(status)
+
+	def download_loop(self, f):
 		monitor_progress = self.action != 'image'
 		total, errors, count, resume, sleep_time  = 0, 0, 0, 0, 0
-		f = open_file(self.final_destination, 'w')
 		chunk  = None
 		chunks = []
 		while True:
@@ -329,22 +352,22 @@ class Downloader:
 					while status == 'paused':
 						status = self.check_status()
 						sleep(1000)
-				if status == 'cancelled': return self.finish_download(status)
+				if status == 'cancelled': return status
 				if percent % 5 == 0: self.set_percent_property(percent)
 			chunk = None
 			error = False
 			try:        
 				chunk  = self.resp.read(self.size)
 				if not chunk:
-					if percent < 99:
+					if downloaded < self.content:
 						error = True
 					else:
 						while len(chunks) > 0:
 							c = chunks.pop(0)
-							f.write(c)
+							write_chunk(f, c)
 							del c
-						f.close()
-						return self.finish_download('success')
+						return 'success'
+			except WriteFailed: raise  # a failed write is not a network error to retry
 			except Exception as e:
 				error = True
 				sleep_time = 10
@@ -364,7 +387,7 @@ class Downloader:
 				chunks.append(chunk)
 				if len(chunks) > 5:
 					c = chunks.pop(0)
-					f.write(c)
+					write_chunk(f, c)
 					total += len(c)
 					del c
 			if error:
@@ -373,7 +396,7 @@ class Downloader:
 				sleep(sleep_time*1000)
 			if (self.resumable and errors > 0) or errors >= 10:
 				if (not self.resumable and resume >= 50) or resume >= 500:
-					return self.finish_download('failed')
+					return 'failed'
 				resume += 1
 				errors  = 0
 				if self.resumable:

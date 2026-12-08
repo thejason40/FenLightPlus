@@ -16,7 +16,7 @@ season_name_str = 'Season %s'
 
 def build_season_list(params):
 	def _process():
-		total_aired_eps, episode_count = meta_get('total_aired_eps'), 0
+		total_aired_eps, episode_count = meta_get('total_aired_eps'), earlier_eps
 		for item in season_data:
 			try:
 				cm = []
@@ -97,7 +97,10 @@ def build_season_list(params):
 		show_poster, show_fanart = meta_get('poster') or poster_empty, meta_get('fanart') or fanart_empty
 		show_clearlogo, show_landscape = meta_get('clearlogo') or '', meta_get('landscape') or ''
 		custom_order = params.get('custom_order', None)
-		if custom_order is not None: season_data = [i for i in season_data if i['season_number'] == params['season']]
+		earlier_eps = 0
+		if custom_order is not None:
+			earlier_eps = sum(i.get('episode_count') or 0 for i in season_data if 0 < i['season_number'] < total_seasons)
+			season_data = [i for i in season_data if i['season_number'] == params['season']]
 		elif show_specials(): season_data.sort(key=lambda i: (i['season_number'] == 0, i['season_number']))
 		else:
 			season_data = [i for i in season_data if not i['season_number'] == 0]
@@ -122,6 +125,6 @@ def single_seasons(seasons_list):
 	def _process(item): season_results_append(build_season_list(item))
 	season_results = []
 	season_results_append = season_results.append
-	threads = make_thread_list(_process, seasons_list)
+	threads = list(make_thread_list(_process, seasons_list))
 	[i.join() for i in threads]
 	return [i for i in season_results if i]

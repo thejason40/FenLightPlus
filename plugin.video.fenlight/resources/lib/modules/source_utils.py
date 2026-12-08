@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import re
 import json
+from string import printable
 from urllib.parse import unquote, unquote_plus
 from modules import kodi_utils
 from modules.metadata import episodes_meta

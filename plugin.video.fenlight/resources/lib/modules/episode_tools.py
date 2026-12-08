@@ -37,6 +37,7 @@ class EpisodeTools:
 			if not ep_data:
 				return 'no_next_episode'
 			airdate = ep_data['premiered']
+			if not airdate: return 'no_next_episode'  # no air date yet means not aired, not an error
 			d = airdate.split('-')
 			episode_date = date(int(d[0]), int(d[1]), int(d[2]))
 			if current_date < episode_date: 

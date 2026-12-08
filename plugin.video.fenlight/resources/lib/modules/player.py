@@ -18,6 +18,7 @@ total_time_errors = ('0.0', '', 0.0, None)
 set_resume, set_watched = 5, 90
 outro_wait_floor = 30
 video_fullscreen_check = 'Window.IsActive(fullscreenvideo)'
+seek_marker = {'at': 0.0}
 
 class FenLightPlayer(xbmc_player):
 	def __init__ (self):
@@ -44,7 +45,7 @@ class FenLightPlayer(xbmc_player):
 				except Exception: pass
 
 				try:
-					self.internal_seek_at = monotonic()
+					seek_marker['at'] = monotonic()
 					_total = self.getTotalTime()
 					if self.playback_percent > 0.0 and _total > 0:
 						self.seekTime(_total * self.playback_percent / 100.0)
@@ -128,7 +129,7 @@ class FenLightPlayer(xbmc_player):
 					if self.binge_mode: self.autoplay_nextep = True
 					if (self.autoplay_nextep or self.autoscrape_nextep) and not self.waiting_on_outro():
 						if not self.nextep_info_gathered: self.info_next_ep()
-						if round(self.total_time - self.curr_time) <= self.start_prep: self.run_next_ep(); break
+						if self.start_prep is not None and round(self.total_time - self.curr_time) <= self.start_prep: self.run_next_ep(); break
 				except: pass
 			hide_busy_dialog()
 			if not self.media_marked: self.media_watched_marker()
@@ -231,7 +232,7 @@ class FenLightPlayer(xbmc_player):
 
 	def internal_seek(self):
 		# the resume jump and segment skips call seekTime() themselves; those aren't the user
-		try: return (monotonic() - self.internal_seek_at) < 3
+		try: return (monotonic() - seek_marker['at']) < 3
 		except: return False
 
 	def onPlayBackPaused(self):
@@ -289,7 +290,7 @@ class FenLightPlayer(xbmc_player):
 					self.nextep_settings['binge_mode'] = True
 					# snapshot the current episode's identity before next_episode_info mutates meta — needed for Stop & Unmark
 					self.nextep_settings['prev_episode'] = {'tmdb_id': self.tmdb_id, 'tvdb_id': self.tvdb_id, 'season': self.season, 'episode': self.episode, 'title': self.title}
-		except: pass
+		except Exception as e: ku.logger('fenlight.player', 'next-episode prep failed, nothing will auto-play after this episode: %s' % e)
 
 	def waiting_on_outro(self):
 		return self.outro_pending and self.total_time - self.curr_time > outro_wait_floor
@@ -317,13 +318,13 @@ class FenLightPlayer(xbmc_player):
 		self.sources_object = obj
 		self.is_generic = self.sources_object == 'video'
 		self.binge_mode = getattr(self.sources_object, 'binge_mode', False)
-		self.last_idle_time, self.internal_seek_at = None, 0
+		self.last_idle_time = None
 		self.marker_lock = Lock()
 		if not self.is_generic:
 			self.meta = self.sources_object.meta
 			self.meta_get, self.kodi_monitor, self.playback_percent = self.meta.get, xbmc_monitor(), self.sources_object.playback_percent or 0.0
 			self.playing_filename = self.sources_object.playing_filename
-			self.media_marked, self.nextep_info_gathered = False, False
+			self.media_marked, self.nextep_info_gathered, self.start_prep = False, False, None
 			self.outro_start, self.outro_pending = None, False
 			self.dialogs_cleared = False
 			self.current_point, self.total_time, self.curr_time = 0, 0, 0
@@ -434,12 +435,12 @@ class FenLightPlayer(xbmc_player):
 		try:
 			if silent:
 				if self.isPlayingVideo():
-					self.internal_seek_at = monotonic()
+					seek_marker['at'] = monotonic()
 					self.seekTime(window['end'])
 				return
 			from windows.base_window import open_window
 			choice = open_window(('windows.skip_intro', 'SkipIntro'), 'skip_intro.xml', kind=window['kind'], seconds=dismiss, meta=self.meta)
-			if choice == 'skip' and self.isPlayingVideo():
-				self.internal_seek_at = monotonic()
+			if choice == 'skip' and self.isPlayingVideo() and self.getTime() < window['end']:
+				seek_marker['at'] = monotonic()
 				self.seekTime(window['end'])
 		except: pass

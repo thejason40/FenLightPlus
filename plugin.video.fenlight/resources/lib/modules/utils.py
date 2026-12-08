@@ -116,7 +116,6 @@ def make_day(today, date, date_format='%Y-%m-%d', use_words=True):
 
 def subtract_dates(date1, date2):
 	return (date1 - date2).days
-	return day
 
 def datetime_workaround(data, str_format):
 	try: datetime_object = datetime.strptime(data, str_format)
@@ -165,15 +164,6 @@ def clean_file_name(s, use_encoding=False, use_blanks=True):
 		s = s.strip()
 	except: pass
 	return s
-
-def byteify(data, ignore_dicts=False):
-	try:
-		if isinstance(data, unicode): return data.encode('utf-8')
-		if isinstance(data, list): return [byteify(item, ignore_dicts=True) for item in data]
-		if isinstance(data, dict) and not ignore_dicts:
-			return dict([(byteify(key, ignore_dicts=True), byteify(value, ignore_dicts=True)) for key, value in data.iteritems()])
-	except: pass
-	return data
 
 def normalize(txt):
 	txt = re.sub(r'[^\x00-\x7f]',r'', txt)

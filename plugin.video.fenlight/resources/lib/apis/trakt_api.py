@@ -62,6 +62,7 @@ def call_trakt(path, params=None, data=None, is_delete=False, with_auth=True, me
 		if status_code is not None: error_info['status_code'] = status_code
 	def send_query():
 		resp = None
+		if error_info is not None: error_info.clear()  # only the last attempt counts: a retry after a token refresh can succeed
 		if with_auth:
 			refresh_token_if_needed()
 			token = get_setting('fenlight.trakt.token')
@@ -127,6 +128,12 @@ def call_trakt(path, params=None, data=None, is_delete=False, with_auth=True, me
 	if pagination: return (result, resp_headers.get('X-Pagination-Page-Count'), resp_headers.get('X-Sort-By'), resp_headers.get('X-Sort-How'))
 	else: return result
 
+def trakt_ok(path, **kwargs):
+	# call_trakt returns None both for a failed call and for a successful empty reply (204 on delete/like), so ask it for the failure reason instead
+	error_info = {}
+	call_trakt(path, error_info=error_info, **kwargs)
+	return not error_info
+
 def prompt_reauthenticate():
 	with auth_prompt_lock:
 		try: last_prompt = float(get_property('fenlight.trakt.auth_prompt'))
@@ -176,7 +183,8 @@ def trakt_get_device_token(device_codes):
 				if status_code == 200:
 					result = response.json()
 					break
-				elif status_code == 400:
+				elif status_code in (400, 429):
+					if status_code == 429: sleep_interval += 1  # poll less often rather than abandon the login
 					time_passed = time.time() - start
 					progress = int(100 * time_passed/expires_in)
 					progressDialog.update(content, progress)
@@ -674,7 +682,7 @@ def make_new_trakt_list(params):
 	if not list_title: return
 	list_name = unquote(list_title)
 	data = {'name': list_name, 'privacy': 'private', 'allow_comments': False}
-	call_trakt('users/me/lists', data=data)
+	if not trakt_ok('users/me/lists', data=data): return notification('Error', 3000)
 	trakt_sync_activities()
 	notification('Success', 3000)
 	kodi_refresh()
@@ -684,7 +692,7 @@ def delete_trakt_list(params):
 	list_slug = params['list_slug']
 	if not confirm_dialog(): return
 	url = 'users/%s/lists/%s' % (user, list_slug)
-	call_trakt(url, is_delete=True)
+	if not trakt_ok(url, is_delete=True): return notification('Error', 3000)
 	trakt_sync_activities()
 	notification('Success', 3000)
 	kodi_refresh()
@@ -732,7 +740,9 @@ def trakt_like_a_list(params):
 	list_slug = params['list_slug']
 	refresh = params.get('refresh', 'true') == 'true'
 	try:
-		call_trakt('/users/%s/lists/%s/like' % (user, list_slug), method='post')
+		if not trakt_ok('/users/%s/lists/%s/like' % (user, list_slug), method='post'):
+			notification('Error', 3000)
+			return False
 		notification('Success - Trakt List Liked', 3000)
 		trakt_sync_activities()
 		if refresh: kodi_refresh()
@@ -746,7 +756,9 @@ def trakt_unlike_a_list(params):
 	list_slug = params['list_slug']
 	refresh = params.get('refresh', 'true') == 'true'
 	try:
-		call_trakt('/users/%s/lists/%s/like' % (user, list_slug), method='delete')
+		if not trakt_ok('/users/%s/lists/%s/like' % (user, list_slug), method='delete'):
+			notification('Error', 3000)
+			return False
 		notification('Success - Trakt List Unliked', 3000)
 		trakt_sync_activities()
 		if refresh: kodi_refresh()
@@ -868,15 +880,15 @@ def trakt_progress_movies(progress_info):
 def trakt_progress_tv(progress_info):
 	def _process_tmdb_ids(item):
 		tmdb_id = get_trakt_tvshow_id(item['ids'])
-		tmdb_list_append((tmdb_id, item['title']))
+		tmdb_list_append((tmdb_id, item['ids'].get('trakt'), item['title']))
 	def _process():
 		for item in tmdb_list:
 			try:
 				tmdb_id = item[0]
 				if not tmdb_id: continue
-				title = item[1]
+				trakt_id, title = item[1], item[2]
 				for p_item in progress_items:
-					if p_item['show']['title'] == title:
+					if (p_item['show'].get('ids', {}).get('trakt') == trakt_id if trakt_id else p_item['show']['title'] == title):  # same-titled shows (remakes) are different shows: match on Trakt id
 						season = p_item['episode']['season']
 						if season > 0: yield ('episode', str(tmdb_id), season, p_item['episode']['number'], str(round(p_item['progress'], 1)),
 												0, p_item['paused_at'], p_item['id'], p_item['show']['title'])
@@ -944,7 +956,11 @@ def trakt_get_activity():
 	return get_trakt(params)
 
 def get_trakt(params):
-	if params.get('all_pages'): return get_trakt_all_pages(params)
+	if params.get('all_pages'):
+		outcome = {}
+		items = get_trakt_all_pages(params, outcome=outcome)
+		if not outcome.get('complete', True): params['incomplete'] = True  # tells cache_trakt_object not to store a list whose later pages failed
+		return items
 	call_params = dict(params.get('params', {}))
 	if params.get('data') is None: call_params.setdefault('limit', 1000)
 	paginate = params.get('pagination', True)
@@ -998,8 +1014,10 @@ def _trakt_sync_activities(force_update=False, skip_hidden_clear=False):
 		for item in ((True, True), (True, False), (False, True), (False, False)): clear_property('1_%s_%s_%s_watched' % (media_type, item[0], item[1]))
 	def _get_timestamp(date_time):
 		return int(time.mktime(date_time.timetuple()))
+	def _stamp(value):
+		return value.get('updated_at') if isinstance(value, dict) else value
 	def _compare(latest, cached):
-		try: result = _get_timestamp(js2date(latest, res_format)) > _get_timestamp(js2date(cached, res_format))
+		try: result = _get_timestamp(js2date(_stamp(latest), res_format)) > _get_timestamp(js2date(_stamp(cached), res_format))
 		except: result = True
 		return result
 	def _check_daily_expiry():

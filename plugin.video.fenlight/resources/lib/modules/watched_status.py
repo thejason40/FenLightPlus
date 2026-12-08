@@ -224,15 +224,23 @@ def batch_erase_bookmark(watched_indicators, insert_list, action):
 		if action == 'mark_as_watched': modified_list = [(i[0], i[1], i[2], i[3]) for i in insert_list]
 		else: modified_list = insert_list
 		if watched_indicators:
+			bookmarks, to_clear, queued = {}, [], set()
+			for i in insert_list:
+				try:
+					key = (str(i[1]), i[2])
+					if key not in bookmarks: bookmarks[key] = get_bookmarks_episode(key[0], key[1], watched_db)
+					resume_id = bookmarks[key][int(i[3])]['resume_id']
+					if resume_id not in queued:  # Simkl can hand several pauses of one show the same id; one delete is enough
+						queued.add(resume_id)
+						to_clear.append((i, resume_id))
+				except: pass
 			def _process():
-				for i in insert_list:
+				for i, resume_id in to_clear:
 					try:
-						media_id, season, episode = i[1], i[2], i[3]
-						resume_id = get_bookmarks_episode(str(media_id), season, watched_db)[int(episode)]['resume_id']
 						sleep(1000)
 						tracking.scrobble('clear_progress', i[0], i[1], 0, i[2], i[3], resume_id)
 					except: pass
-			Thread(target=_process).start()
+			if to_clear: Thread(target=_process).start()
 		watched_db.executemany('DELETE FROM progress where db_type = ? and media_id = ? and season = ? and episode = ?', modified_list)
 	except: pass
 
@@ -318,20 +326,21 @@ def mark_season(params):
 		tracking.clear_watchlist_data('watchlist', 'tvshow')
 	progress_backround = progressDialogBG()
 	progress_backround.create('[B]Please Wait..[/B]', '')
-	current_date = get_datetime()
-	meta = metadata.tvshow_meta('tmdb_id', tmdb_id, tmdb_api_key(), mpaa_region(), get_datetime())
-	ep_data = metadata.episodes_meta(season, meta)
-	last_played = get_last_played_value(watched_indicators)
-	for count, item in enumerate(ep_data, 1):
-		season_number = item['season']
-		ep_number = item['episode']
-		display = '%s - S%.2dE%.2d' % (title, season_number, ep_number)
-		episode_date, premiered = adjust_premiered_date(item['premiered'], date_offset())
-		if episode_date and current_date < episode_date: continue
-		progress_backround.update(int(float(count) / float(len(ep_data)) * 100), '[B]Please Wait..[/B]', display)
-		insert_append(make_batch_insert(action, 'episode', tmdb_id, season_number, ep_number, last_played, title))
-	batch_watched_status_mark(watched_indicators, insert_list, action)
-	progress_backround.close()
+	try:
+		current_date = get_datetime()
+		meta = metadata.tvshow_meta('tmdb_id', tmdb_id, tmdb_api_key(), mpaa_region(), get_datetime())
+		ep_data = metadata.episodes_meta(season, meta)
+		last_played = get_last_played_value(watched_indicators)
+		for count, item in enumerate(ep_data, 1):
+			season_number = item['season']
+			ep_number = item['episode']
+			display = '%s - S%.2dE%.2d' % (title, season_number, ep_number)
+			episode_date, premiered = adjust_premiered_date(item['premiered'], date_offset())
+			if episode_date and current_date < episode_date: continue
+			progress_backround.update(int(float(count) / float(len(ep_data)) * 100), '[B]Please Wait..[/B]', display)
+			insert_append(make_batch_insert(action, 'episode', tmdb_id, season_number, ep_number, last_played, title))
+		batch_watched_status_mark(watched_indicators, insert_list, action)
+	finally: progress_backround.close()
 	refresh_container()
 
 def mark_episode(params):
@@ -409,7 +418,7 @@ def get_next(season, episode, watched_info, season_data, nextep_content):
 				next_episode = next((i for i in episode_range if not get_watched_status_episode(watched_info, (item_season, i))), None)
 				if next_episode: break
 			if not next_episode: season, episode = None, None
-			season, episode = item_season, next_episode
+			if next_episode: season, episode = item_season, next_episode
 		except: pass
 	return season, episode
 

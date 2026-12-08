@@ -353,16 +353,6 @@ def update_local_addons():
 	execute_builtin('UpdateLocalAddons', True)
 	sleep(2500)
  
-def update_kodi_addons_db(addon_name='plugin.video.fenlight'):
-	import time
-	import sqlite3 as database
-	try:
-		date = time.strftime('%Y-%m-%d %H:%M:%S')
-		dbcon = database.connect(translate_path('special://database/Addons33.db'), timeout=40.0)
-		dbcon.execute("INSERT OR REPLACE INTO installed (addonID, enabled, lastUpdated) VALUES (?, ?, ?)", (addon_name, 1, date))
-		dbcon.close()
-	except: pass
-
 def get_jsonrpc(request):
 	import json
 	response = execute_JSON(json.dumps(request))
@@ -495,21 +485,21 @@ def upload_logfile(params):
 	show_busy_dialog()
 	url = 'https://paste.kodi.tv/'
 	log_file = translate_path('special://logpath/%s' % log_file)
-	if not path_exists(log_file): return ok_dialog(text='Error. Log Upload Failed')
-	try:
-		with open_file(log_file) as f: text = f.read()
-		UserAgent = 'Fenlight %s' % addon_version()
-		response = requests.post('%s%s' % (url, 'documents'), data=text.encode('utf-8', errors='ignore'), headers={'User-Agent': UserAgent}).json()
-		user_code = response['key']
-		if 'key' in response:
-			try:
-				from modules.utils import copy2clip
-				copy2clip('%s%s' % (url, user_code))
-			except: pass
-			ok_dialog(text='%s%s' % (url, user_code))
-		else: ok_dialog(text='Error. Log Upload Failed')
-	except: ok_dialog(text='Error. Log Upload Failed')
+	user_code = None
+	if path_exists(log_file):
+		try:
+			with open_file(log_file) as f: text = f.read()
+			UserAgent = 'Fenlight %s' % addon_version()
+			response = requests.post('%s%s' % (url, 'documents'), data=text.encode('utf-8', errors='ignore'), headers={'User-Agent': UserAgent}, timeout=30).json()
+			if 'key' in response: user_code = response['key']
+		except: pass
 	hide_busy_dialog()
+	if not user_code: return ok_dialog(text='Error. Log Upload Failed')
+	try:
+		from modules.utils import copy2clip
+		copy2clip('%s%s' % (url, user_code))
+	except: pass
+	ok_dialog(text='%s%s' % (url, user_code))
 
 def fetch_kodi_imagecache(image):
 	import sqlite3 as database

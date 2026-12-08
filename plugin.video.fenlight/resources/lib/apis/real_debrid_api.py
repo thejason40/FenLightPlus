@@ -233,14 +233,12 @@ class RealDebridAPI:
 
 	def delete_torrent(self, folder_id):
 		if not self._load_token(): return None
-		url = 'torrents/delete/%s&auth_token=%s' % (folder_id, self.token)
-		response = requests.delete(base_url + url, timeout=timeout)
+		response = requests.delete(base_url + 'torrents/delete/%s' % folder_id, headers=self._headers(), timeout=timeout)
 		return response
 
 	def delete_download(self, download_id):
 		if not self._load_token(): return None
-		url = 'downloads/delete/%s&auth_token=%s' % (download_id, self.token)
-		response = requests.delete(base_url + url, timeout=timeout)
+		response = requests.delete(base_url + 'downloads/delete/%s' % download_id, headers=self._headers(), timeout=timeout)
 		return response
 
 	def resolve_magnet(self, magnet_url, info_hash, store_to_cloud, title, season, episode):
@@ -363,13 +361,14 @@ class RealDebridAPI:
 			if item['path'].endswith('.m2ts'): return True
 		return False
 
+	def _headers(self):
+		return {'Authorization': 'Bearer %s' % self.token}
+
 	def _get(self, url, retry=True):
 		original_url = url
 		url = base_url + url
 		if not self._load_token(): return None
-		if '?' not in url: url += '?auth_token=%s' % self.token
-		else: url += '&auth_token=%s' % self.token
-		response = requests.get(url, timeout=timeout)
+		response = requests.get(url, headers=self._headers(), timeout=timeout)
 		if any(value in response.text for value in ('bad_token', 'Bad Request')):
 			if retry and self.refresh_token(): return self._get(original_url, retry=False)
 			return None
@@ -380,9 +379,7 @@ class RealDebridAPI:
 		original_url = url
 		url = base_url + url
 		if not self._load_token(): return None
-		if '?' not in url: url += '?auth_token=%s' % self.token
-		else: url += '&auth_token=%s' % self.token
-		response = requests.post(url, data=post_data, timeout=timeout)
+		response = requests.post(url, data=post_data, headers=self._headers(), timeout=timeout)
 		if any(value in response.text for value in ('bad_token', 'Bad Request')):
 			if retry and self.refresh_token(): return self._post(original_url, post_data, retry=False)
 			return None

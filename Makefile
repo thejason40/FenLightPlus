@@ -8,7 +8,7 @@ DIR_TO_ZIP = plugin.video.fenlight
 zip:
 	@echo "Zipping directory: $(DIR_TO_ZIP)"
 	@echo "Version: $(version)"
-	zip -r plugin.video.fenlight-$(version).zip $(DIR_TO_ZIP)
+	python build_zip.py $(version)
 
 # Allow the version to be passed as a command-line argument
 .PHONY: zip

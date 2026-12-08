@@ -73,7 +73,8 @@ def cache_trakt_object(function, string, url):
 	cache = trakt_cache.get(string)
 	if cache: return cache
 	result = function(url)
-	trakt_cache.set(string, result)
+	# a partly-fetched list would otherwise be served as complete until Trakt next reports a change to it
+	if not (isinstance(url, dict) and url.get('incomplete')): trakt_cache.set(string, result)
 	return result
 
 def get_cached_activity():

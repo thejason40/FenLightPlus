@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import sys
+import ast
 import json
 import time
 import gzip
@@ -7,6 +8,7 @@ import base64
 import hashlib
 from modules import kodi_utils
 from caches.base_cache import connect_database
+from caches.navigator_cache import main_menus
 from caches import settings_cache as sc
 logger = kodi_utils.logger
 
@@ -164,7 +166,7 @@ def apply_payload(payload, categories):
 			insert_list.append(('%s_name' % setting_id, 'name', '', info['settings_options'][value]))
 	if insert_list: sc.settings_cache.set_many(insert_list)
 
-	menu_count = _apply_menus(payload) if 'menus' in categories else 0
+	menu_count, menu_skipped = _apply_menus(payload) if 'menus' in categories else (0, 0)
 	fav_count = _apply_favorites(payload) if 'favorites' in categories else 0
 
 	if 'accounts' in categories: _verify_external_scraper()
@@ -173,6 +175,7 @@ def apply_payload(payload, categories):
 
 	lines = ['[B]%s[/B] settings applied.' % len(insert_list)]
 	if menu_count: lines.append('%s menu customisations restored.' % menu_count)
+	if menu_skipped: lines.append('%s menu entries skipped - not a valid menu.' % menu_skipped)
 	if fav_count: lines.append('%s favorites merged.' % fav_count)
 	if skipped_unknown: lines.append('%s unrecognised settings skipped (older or newer addon).' % skipped_unknown)
 	if skipped_invalid: lines.append('%s settings skipped - this version has no such value for them.' % skipped_invalid)
@@ -186,18 +189,28 @@ def _valid_value(info, value):
 	if 'settings_options' in info: return value in info['settings_options']
 	return True
 
+def _menu_row_ok(row):
+	# Only what _collect_menus can produce
+	try:
+		list_name, list_type = row['list_name'], row['list_type']
+		if list_type == 'edited' and list_name not in main_menus: return False
+		if list_type not in ('edited', 'shortcut_folder') or not isinstance(list_name, str) or not list_name: return False
+		contents = ast.literal_eval(row['list_contents'])
+		return isinstance(contents, list) and all(isinstance(i, dict) for i in contents)
+	except Exception: return False
+
 def _apply_menus(payload):
 	rows = payload.get('menus') or []
-	if not rows: return 0
+	if not rows or not isinstance(rows, list): return 0, 0
+	good = [row for row in rows if _menu_row_ok(row)]
 	try:
 		dbcon = connect_database('navigator_db')
-		for row in rows:
-			dbcon.execute(INSERT_MENU, (row['list_name'], row['list_type'], row['list_contents']))
-		for row in rows: kodi_utils.clear_property('fenlight_%s_%s' % (row['list_name'], row['list_type']))
-		return len(rows)
+		for row in good: dbcon.execute(INSERT_MENU, (row['list_name'], row['list_type'], row['list_contents']))
+		for row in good: kodi_utils.clear_property('fenlight_%s_%s' % (row['list_name'], row['list_type']))
+		return len(good), len(rows) - len(good)
 	except Exception as e:
 		logger('config_transfer', 'menu import failed: %s' % e)
-		return 0
+		return 0, len(rows)
 
 def _apply_favorites(payload):
 	rows = payload.get('favorites') or []

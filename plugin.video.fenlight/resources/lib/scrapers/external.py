@@ -239,6 +239,7 @@ class source:
 			try:
 				cached = function(hash_list, cached_hashes)
 				self.cache_counts[provider] = len(cached)
+				cached = set(cached)
 				if not self.background: self.process_quality_count_final([i for i in results if i['hash'] in cached])
 				final_results.extend([dict(i, **{'cache_provider': provider if i['hash'] in cached else 'Uncached %s' % provider, 'debrid':provider}) for i in results])
 			except Exception as e:

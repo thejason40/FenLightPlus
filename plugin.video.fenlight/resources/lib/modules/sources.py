@@ -461,8 +461,6 @@ class Sources():
 		self.internal_scrapers = self._get_active_scraper_names(scraper_list)
 		if not self.internal_scrapers: return
 		_scraperDialog()
-		try: del monitor
-		except: pass
 
 	def display_results(self, results):
 		window_format, window_number = results_format()
@@ -580,7 +578,7 @@ class Sources():
 		return quality_ranks[quality]
 
 	def _get_provider_rank(self, account_type):
-		return self.provider_sort_ranks[account_type] or 11
+		return self.provider_sort_ranks.get(account_type, 11)
 
 	def _sort_folder_to_top(self, provider):
 		if provider == 'folders': return 0
@@ -769,7 +767,7 @@ class Sources():
 						if self.cancel_all_playback: break
 						if self.playback_successful: break
 						if count == len(items):
-							self.cancel_all_playback = True
+							if not self.in_pack_fast_path: self.cancel_all_playback = True
 							player.stop()
 							break
 					except: pass

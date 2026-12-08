@@ -535,7 +535,7 @@ class SourcesInfo(BaseDialog):
 
 	def get_quality_and_path(self):
 		quality = lower(self.item_get_property('quality'))
-		icon_path = info_quality_dict[quality]
+		icon_path = info_quality_dict.get(quality) or get_icon('flag_sd')
 		return quality, icon_path
 
 	def set_properties(self):

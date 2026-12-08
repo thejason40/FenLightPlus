@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import ast
 from caches.base_cache import connect_database
 from modules.kodi_utils import get_property, set_property, clear_property
 # from modules.kodi_utils import logger
@@ -126,8 +127,9 @@ class NavigatorCache:
 		if not default_contents:
 			default_contents = self.get_list(list_name, 'default')
 			if default_contents == None:
+				if list_name not in main_menus: return [], None
 				self.rebuild_database()
-				return self.get_main_lists(list_name)
+				default_contents = self.get_list(list_name, 'default') or main_menus[list_name]
 			try: edited_contents = self.get_list(list_name, 'edited')
 			except: edited_contents = None
 		else: edited_contents = self.get_memory_cache(list_name, 'edited')
@@ -137,7 +139,7 @@ class NavigatorCache:
 		contents = None
 		try:
 			dbcon = connect_database('navigator_db')
-			contents = eval(dbcon.execute(GET_LIST, (list_name, list_type)).fetchone()[0])
+			contents = ast.literal_eval(dbcon.execute(GET_LIST, (list_name, list_type)).fetchone()[0])
 		except: pass
 		return contents
 
@@ -153,7 +155,7 @@ class NavigatorCache:
 		dbcon.execute('VACUUM')
 	
 	def get_memory_cache(self, list_name, list_type):
-		try: return eval(get_property(self._get_list_prop(list_type) % list_name))
+		try: return ast.literal_eval(get_property(self._get_list_prop(list_type) % list_name))
 		except: return None
 	
 	def set_memory_cache(self, list_name, list_type, list_contents):
@@ -165,15 +167,18 @@ class NavigatorCache:
 	def get_shortcut_folders(self):
 		try:
 			dbcon = connect_database('navigator_db')
-			folders = dbcon.execute(GET_FOLDERS, ('shortcut_folder',)).fetchall()
-			folders = sorted([(str(i[0]), eval(i[1])) for i in folders], key=lambda s: s[0].lower())
+			rows, folders = dbcon.execute(GET_FOLDERS, ('shortcut_folder',)).fetchall(), []
+			for name, contents in rows:
+				try: folders.append((str(name), ast.literal_eval(contents)))
+				except: pass  # one unreadable folder shouldn't hide the rest
+			folders.sort(key=lambda s: s[0].lower())
 		except: folders = []
 		return folders
 
 	def get_shortcut_folder_contents(self, list_name):
 		try:
 			dbcon = connect_database('navigator_db')
-			contents = eval(dbcon.execute(GET_FOLDER_CONTENTS, (list_name, 'shortcut_folder')).fetchone()[0])
+			contents = ast.literal_eval(dbcon.execute(GET_FOLDER_CONTENTS, (list_name, 'shortcut_folder')).fetchone()[0])
 		except: contents = []
 		return contents
 

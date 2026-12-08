@@ -48,8 +48,11 @@ def lists_cache_object(function, string, args, json=False, expiration=48):
 	if cache is not None: return cache
 	if isinstance(args, list): args = tuple(args)
 	else: args = (args,)
-	if json: result = function(*args).json()
+	if json:
+		response = function(*args)
+		if response is None or response.status_code != 200: return None
+		result = response.json()
 	else: result = function(*args)
-	lists_cache.set(string, result, expiration=expiration)
+	if result is not None: lists_cache.set(string, result, expiration=expiration)
 	return result
 	

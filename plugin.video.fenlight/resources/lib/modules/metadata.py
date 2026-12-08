@@ -63,7 +63,7 @@ def movie_meta(id_type, media_id, api_key, mpaa_region, current_date, current_ti
 		except: english_title = None
 		try: year = str(data_get('release_date').split('-')[0])
 		except: year = ''
-		try: duration = int(data_get('runtime', '90') * 60)
+		try: duration = int(data_get('runtime', 90) or 0) * 60
 		except: duration = 0
 		try: genre = [i['name'] for i in data_get('genres')]
 		except: genre = []
@@ -381,7 +381,7 @@ def is_anime_check(tmdb_id):
 	meta = tvshow_meta('tmdb_id', tmdb_id, tmdb_api_key(), mpaa_region(), get_datetime())
 	genre = meta['genre']
 	if not genre or 'Animation' in genre:
-		try: keywords = meta.get('keywords', None) or tmdb_api.tmdb_tv_keywords(tmdb_id)['results']
+		try: keywords = meta.get('keywords', None) or tmdb_api.tmdb_tv_keywords(tmdb_id)
 		except: return False
 		if not keywords: return False
 		try: is_anime = next((i for i in keywords['results'] if i['id'] == 210024), None) is not None

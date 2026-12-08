@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-import re
 import sys
 import json
 import math
@@ -75,7 +74,9 @@ def pm_transfers():
 				file_type = 'folder' if file_id is None else 'file'
 				if status == 'finished': progress = 100
 				else:
-					try: progress = re.findall(r'\.{0,1}(\d+)', str(progress))[0][:2]
+					try:
+						progress = float(progress)
+						progress = int(progress * 100) if progress <= 1 else int(progress)
 					except: progress = ''
 				if file_type == 'folder':
 					is_folder = True if status == 'finished' else False

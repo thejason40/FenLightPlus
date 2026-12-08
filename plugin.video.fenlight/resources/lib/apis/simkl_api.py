@@ -35,8 +35,10 @@ SYNC_STAMP_KEY = 'simkl_last_activities_check'
 STATUS_RAW_KEY = 'simkl_raw_status_%s'
 
 _rate_lock = Lock()
+auth_prompt_lock = Lock()
 _last_request = [0.0]
 MIN_REQUEST_GAP = 1.0
+AUTH_PROMPT_COOLDOWN = 300
 
 def _rate_gate():
 	with _rate_lock:
@@ -54,6 +56,15 @@ def no_client_key():
 
 def _base_params():
 	return {'client_id': simkl_client(), 'app-name': APP_NAME, 'app-version': addon_version()}
+
+def prompt_reauthenticate():
+	with auth_prompt_lock:
+		try: last_prompt = float(kodi_utils.get_property('fenlight.simkl.auth_prompt'))
+		except: last_prompt = 0.0
+		if time.time() - last_prompt < AUTH_PROMPT_COOLDOWN: return False
+		kodi_utils.set_property('fenlight.simkl.auth_prompt', str(time.time()))
+	if not confirm_dialog(heading='Authorize Simkl', text='You must authenticate with Simkl. Do you want to authenticate now?'): return False
+	return simkl_authenticate()
 
 def call_simkl(path, params=None, data=None, is_delete=False, with_auth=True, method=None, is_scrobble=False):
 	CLIENT_ID = simkl_client()
@@ -85,7 +96,7 @@ def call_simkl(path, params=None, data=None, is_delete=False, with_auth=True, me
 			return {'result': 'OK'}
 		if status_code == 401:
 			if with_auth and xbmc_player().isPlaying() is False:
-				if confirm_dialog(heading='Authorize Simkl', text='You must authenticate with Simkl. Do you want to authenticate now?') and simkl_authenticate():
+				if prompt_reauthenticate():
 					headers['Authorization'] = 'Bearer ' + get_setting('fenlight.simkl.token')
 					response = send_query()
 					if response is None: return None
@@ -168,6 +179,7 @@ def simkl_authenticate(dummy=''):
 		except: set_setting('simkl.user', 'Simkl')
 		kodi_utils.set_property('fenlight.simkl.user', get_setting('fenlight.simkl.user'))
 		notification('Simkl Account Authorized', 3000)
+		kodi_utils.clear_property('fenlight.simkl.auth_prompt')
 		if not _offer_trakt_import(): simkl_sync_activities(force_update=True)
 		return True
 	notification('Simkl Error Authorizing', 3000)
@@ -189,6 +201,7 @@ def simkl_revoke_authentication(dummy=''):
 			set_setting('watched_indicators', '1')
 		else: set_setting('watched_indicators', '0')
 	kodi_utils.set_property('fenlight.simkl.user', 'empty_setting')
+	kodi_utils.clear_property('fenlight.simkl.auth_prompt')
 	clear_all_simkl_cache_data(silent=True, refresh=False)
 	notification('Simkl Account Authorization Reset', 3000)
 
@@ -769,6 +782,36 @@ def simkl_hold(media_type, page_no=1):
 def simkl_dropped(media_type, page_no=1):
 	return simkl_status_list('dropped', media_type)
 
+CALENDAR_BASE = 'https://data.simkl.in/calendar/v2/'
+
+def _calendar_file(path):
+	try:
+		resp = requests.get(CALENDAR_BASE + path, params=_base_params(), headers={'User-Agent': '%s/%s' % (APP_NAME, addon_version())}, timeout=timeout)
+		if resp.status_code != 200: return []
+		payload = resp.json()
+	except: return []
+	return payload.get('calendar', []) if isinstance(payload, dict) else (payload or [])
+
+def _calendar_entries(feed, start, end):
+	entries = _calendar_file('%s.json' % feed)
+	days = sorted(str(i.get('date'))[:10] for i in entries if i.get('date'))
+	have_from = js2date(days[0], '%Y-%m-%d', remove_time=True) if days else None
+	have_to = js2date(days[-1], '%Y-%m-%d', remove_time=True) if days else None
+	last_day, gaps = end - timedelta(days=1), []
+	if have_from is None: gaps.append((start, last_day))
+	else:
+		if start < have_from: gaps.append((start, have_from - timedelta(days=1)))
+		if last_day > have_to: gaps.append((have_to + timedelta(days=1), last_day))
+	months = []
+	for first, last in gaps:
+		year, month = first.year, first.month
+		while (year, month) <= (last.year, last.month):
+			if (year, month) not in months: months.append((year, month))
+			year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+	for year, month in months: entries = entries + _calendar_file('%d/%02d/%s.json' % (year, month, feed))
+	first, last = start.strftime('%Y-%m-%d'), end.strftime('%Y-%m-%d')
+	return [i for i in entries if first <= str(i.get('date') or '')[:10] < last]
+
 def simkl_get_my_calendar(recently_aired, current_date):
 	def _process(dummy):
 		try:
@@ -778,15 +821,11 @@ def simkl_get_my_calendar(recently_aired, current_date):
 					sid = str(row.get('media_ids', {}).get('simkl') or '')
 					if sid: shows_by_simkl[sid] = row
 			if not shows_by_simkl: return []
+			start_date = js2date(start, '%Y-%m-%d', remove_time=True)
+			end_date = start_date + timedelta(days=int(finish))  # exclusive, like Trakt's start + days
 			data = []
 			for feed in ('tv', 'anime'):
-				try:
-					resp = requests.get('https://data.simkl.in/calendar/v2/%s.json' % feed, params=_base_params(),
-										headers={'User-Agent': '%s/%s' % (APP_NAME, addon_version())}, timeout=timeout)
-					payload = resp.json()
-				except: payload = {}
-				calendar = payload.get('calendar', []) if isinstance(payload, dict) else (payload or [])
-				for entry in calendar:
+				for entry in _calendar_entries(feed, start_date, end_date):
 					try:
 						row = shows_by_simkl.get(str(entry.get('simkl_id') or ''))
 						if not row: continue

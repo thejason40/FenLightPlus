@@ -112,7 +112,7 @@ def watchlist_shows():
 	p = provider()
 	if p == 'trakt':
 		from apis.trakt_api import trakt_watchlist
-		return trakt_watchlist('watchlist', 'tvshow')
+		return trakt_watchlist('shows', None)
 	if p == 'simkl':
 		from apis.simkl_api import simkl_status_list
 		return simkl_status_list('plantowatch', 'tvshow')

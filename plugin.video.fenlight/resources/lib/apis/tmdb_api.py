@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import datetime
 import requests
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 from caches.meta_cache import cache_function
 from caches.lists_cache import lists_cache_object
 from caches.settings_cache import get_setting, set_setting
@@ -95,7 +95,7 @@ def tmdb_keywords_by_query(query, page_no):
 	api_key = tmdb_api_key()
 	if api_key in empty_setting_check: return no_api_key()
 	string = 'tmdb_keywords_by_query_%s_%s' % (query, page_no)
-	url = '%s/search/keyword?api_key=%s&query=%s&page=%s' % (base_url, api_key, query, page_no)
+	url = '%s/search/keyword?api_key=%s&query=%s&page=%s' % (base_url, api_key, quote(query, safe=''), page_no)
 	return cache_function(get_tmdb, string, url, expiration=EXPIRY_1_WEEK)
 
 def tmdb_movie_keywords(tmdb_id):
@@ -146,7 +146,7 @@ def tmdb_company_id(query):
 	api_key = tmdb_api_key()
 	if api_key in empty_setting_check: return no_api_key()
 	string = 'tmdb_company_id_%s' % query
-	url = '%s/search/company?api_key=%s&query=%s' % (base_url, api_key, query)
+	url = '%s/search/company?api_key=%s&query=%s' % (base_url, api_key, quote(query, safe=''))
 	return cache_function(get_tmdb, string, url, expiration=EXPIRY_1_WEEK)
 
 def tmdb_media_images(media_type, tmdb_id):
@@ -323,7 +323,7 @@ def tmdb_movies_search(query, page_no):
 	if api_key in empty_setting_check: return no_api_key()
 	meta_filter = get_meta_filter()
 	string = 'tmdb_movies_search_%s_%s_%s' % (query, meta_filter, page_no)
-	url = '%s/search/movie?api_key=%s&language=en-US&include_adult=%s&query=%s&page=%s' % (base_url, api_key, meta_filter, query, page_no)
+	url = '%s/search/movie?api_key=%s&language=en-US&include_adult=%s&query=%s&page=%s' % (base_url, api_key, meta_filter, quote(query, safe=''), page_no)
 	return lists_cache_object(get_data, string, url)
 
 def tmdb_movies_companies(company_id, page_no):
@@ -464,7 +464,7 @@ def tmdb_tv_search(query, page_no):
 	if api_key in empty_setting_check: return no_api_key()
 	meta_filter = get_meta_filter()
 	string = 'tmdb_tv_search_%s_%s_%s' % (query, meta_filter, page_no)
-	url = '%s/search/tv?api_key=%s&language=en-US&include_adult=%s&query=%s&page=%s' % (base_url, api_key, meta_filter, query, page_no)
+	url = '%s/search/tv?api_key=%s&language=en-US&include_adult=%s&query=%s&page=%s' % (base_url, api_key, meta_filter, quote(query, safe=''), page_no)
 	return lists_cache_object(get_data, string, url)
 
 def tmdb_tv_reviews(tmdb_id, page_no):
@@ -613,7 +613,7 @@ def tmdb_anime_search(query, page_no):
 	if api_key in empty_setting_check: return no_api_key()
 	meta_filter = get_meta_filter()
 	string = 'tmdb_anime_search_%s_%s_%s' % (query, meta_filter, page_no)
-	url = '%s/search/tv?api_key=%s&include_adult=%s&query=%s&page=%s' % (base_url, api_key, meta_filter, query, page_no)
+	url = '%s/search/tv?api_key=%s&include_adult=%s&query=%s&page=%s' % (base_url, api_key, meta_filter, quote(query, safe=''), page_no)
 	anime_results = []
 	anime_results_append = anime_results.append
 	return lists_cache_object(_process, string, url)
@@ -651,7 +651,7 @@ def tmdb_people_info(query, page_no=1):
 	if api_key in empty_setting_check: return no_api_key()
 	meta_filter = get_meta_filter()
 	string = 'tmdb_people_info_%s_%s_%s' % (query, meta_filter, page_no)
-	url = '%s/search/person?api_key=%s&language=en&include_adult=%s&query=%s&page=%s' % (base_url, api_key, meta_filter, query, page_no)
+	url = '%s/search/person?api_key=%s&language=en&include_adult=%s&query=%s&page=%s' % (base_url, api_key, meta_filter, quote(query, safe=''), page_no)
 	return cache_function(get_tmdb, string, url, expiration=EXPIRY_4_HOURS)
 
 def season_episodes_details(tmdb_id, season_no):
@@ -812,8 +812,9 @@ def get_list_items(params):
 	access_token = get_setting('tmdb.access_token')
 	head = {'Authorization': f'Bearer {access_token}'}
 	url = f'{base_url_4}/list/{list_id}?page={page_no}'
-	response = requests.get(url, headers=head, timeout=timeout).json()
-	return response
+	response = requests.get(url, headers=head, timeout=timeout)
+	if response.status_code != 200: return None
+	return response.json()
 	
 def new_tmdb_list(keep_open = False, params = '', default_text = ''):
 	list_title = kodi_utils.kodi_dialog().input('', defaultt = default_text)
@@ -909,10 +910,11 @@ def trakt_to_tmdb(choice, list_id, tmdb_list_name, confirm = True):
 		media_type = 'show'
 	elif '_movies' in choice:
 		media_type = 'movie'
+	trakt_type = {'movie': 'movies', 'show': 'shows'}.get(media_type, media_type)
 	if '_collection' in choice:
-		trakt_items = trakt_api.trakt_fetch_collection_watchlist('collection', media_type)
+		trakt_items = trakt_api.trakt_fetch_collection_watchlist('collection', trakt_type)
 	elif '_watchlist' in choice:
-		trakt_items = trakt_api.trakt_fetch_collection_watchlist('watchlist', media_type)
+		trakt_items = trakt_api.trakt_fetch_collection_watchlist('watchlist', trakt_type)
 	elif '_favor' in choice:
 		trakt_items = trakt_api.trakt_favorites(media_type, '')
 		
@@ -982,8 +984,7 @@ def trakt_to_tmdb(choice, list_id, tmdb_list_name, confirm = True):
 	if tmdb_items:
 
 		try:
-			add_remove('add', tmdb_items, list_id, True)
-			notification(f'Added {len(tmdb_items)} items to list', 3000)
+			if add_remove('add', tmdb_items, list_id, True): notification(f'Added {len(tmdb_items)} items to list', 3000)
 			kodi_utils.kodi_refresh()
 		except Exception as e:
 			kodi_utils.logger('TMDB Error', str(e))
@@ -1091,6 +1092,7 @@ def add_remove(add_or_remove, items, list_id, show_progress=False):
 	try:
 		chunks = chunk_list(items, 100)
 		total_chunks = len(chunks)
+		failed_items = 0
 
 		for idx, chunk in enumerate(chunks, 1):
 			payload = {'items': chunk}
@@ -1102,16 +1104,17 @@ def add_remove(add_or_remove, items, list_id, show_progress=False):
 
 
 				if response.status_code not in (200, 201):
-					continue  # Skip this chunk and keep going
+					failed_items += len(chunk); continue  # keep going with the other chunks, but the shortfall is reported below
 
 				if response.text:
 					data = response.json()
 					if not data.get('success'):
+						failed_items += len(chunk)
 						continue
 
 			except requests.exceptions.RequestException as e:
 				kodi_utils.logger('TMDB Chunk Network Error', f'Chunk {idx}: {str(e)}')
-				continue  # Skip this chunk on network error
+				failed_items += len(chunk); continue  # skip this chunk on network error
 
 			if response.text:
 				data = response.json()
@@ -1133,6 +1136,15 @@ def add_remove(add_or_remove, items, list_id, show_progress=False):
 		from caches.lists_cache import lists_cache
 		lists_cache.delete_tmdb_list(list_id)
 
+		if failed_items:
+			verb, done = 'Added' if add_or_remove == 'add' else 'Removed', len(items) - failed_items
+			kodi_utils.logger('TMDB Add_Remove', f'{failed_items} of {len(items)} items failed')
+			if not done:
+				notification('Error - nothing was changed', 3500)
+				return False
+			notification(f'{verb} {done} of {len(items)} items - some requests failed', 4000)
+			kodi_utils.kodi_refresh()
+			return False
 		notification('Success', 3000)
 		kodi_utils.kodi_refresh()
 		return True

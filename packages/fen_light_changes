@@ -1,11 +1,8 @@
-[COLOR dodgerblue][B]Version 2.5.4[/B][/COLOR]
-- New customisable scraping screen. You can switch back to the classic screen in settings if you prefer (Settings > Results)
-- New 'Streaming Charts' menus in Movies and TV Shows. If you don't see it, use 'Check for New Menu Items' in the menu's context menu
-- Easynews 'No Seek' fixes
-- Next Episode alert can now appear when the end credits start, using outro timestamps (Settings > Playback)
-- Fixed the next episode window appearing a second time after being cancelled
-- Fixed All Debrid Cloud Storage showing an empty folder
-- Real Debrid fixes
-- Trakt and Simkl sync no longer lose or wipe watched status when a sync is interrupted
-- Fixed Trakt list search, Popular lists paging, and TMDb My Lists paging
-- Improvements to the updater
+[COLOR dodgerblue][B]Version 2.5.5[/B][/COLOR]
+- Fixed All Debrid playback after AllDebrid changed its download link format
+- Fixed downloads: cancelling a download removes the partial file, and failed or truncated downloads are no longer reported as successful
+- Fixed a season pack that stops playing falling back to a fresh search instead of stopping
+- Fixed Trakt and Simkl: unwatching a season now clears its in-progress items
+- Fixed importing a Trakt collection into TMDb when the cache was empty
+- Fixed TMDb searches for titles containing "&" or "#" (e.g. Fast & Furious)
+- Real Debrid account token is no longer exposed in error messages

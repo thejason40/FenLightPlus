@@ -50,84 +50,53 @@ def PM_check(hash_list, cached_hashes):
 	cached_hashes, unchecked_hashes = cached_check(hash_list, cached_hashes, 'pm')
 	if unchecked_hashes:
 		results = PremiumizeAPI().check_cache(unchecked_hashes)
-		if results:
-			cached_append = cached_hashes.append
-			process_list = []
-			process_append = process_list.append
-			try:
-				results = results['response']
-				for c, h in enumerate(unchecked_hashes):
-					cached = 'False'
-					try:
-						if results[c] is True:
-							cached_append(h)
-							cached = 'True'
-					except: pass
-					process_append((h, cached))
-			except:
-				for i in unchecked_hashes: process_append((i, 'False'))
-			add_to_local_cache(process_list, 'pm')
+		try:
+			answers = results['response']
+			if not isinstance(answers, list): raise TypeError('expected a list')
+		except: return cached_hashes
+		process_list = [(h, 'True' if answer is True else 'False') for h, answer in zip(unchecked_hashes, answers)]
+		cached_hashes.extend(h for h, state in process_list if state == 'True')
+		add_to_local_cache(process_list, 'pm')
 	return cached_hashes
 
 def OC_check(hash_list, cached_hashes):
 	cached_hashes, unchecked_hashes = cached_check(hash_list, cached_hashes, 'oc')
 	if unchecked_hashes:
 		results = OffcloudAPI().check_cache(unchecked_hashes)
-		if results:
-			cached_append = cached_hashes.append
-			process_list = []
-			process_append = process_list.append
-			try:
-				results = results['cachedItems']
-				for h in unchecked_hashes:
-					cached = 'False'
-					if h in results:
-						cached_append(h)
-						cached = 'True'
-					process_append((h, cached))
-			except:
-				for i in unchecked_hashes: process_append((i, 'False'))
-			add_to_local_cache(process_list, 'oc')
+		try:
+			found = results['cachedItems']
+			if not isinstance(found, list): raise TypeError('expected a list')
+			found = set(found)
+		except: return cached_hashes
+		process_list = [(h, 'True' if h in found else 'False') for h in unchecked_hashes]
+		cached_hashes.extend(h for h, state in process_list if state == 'True')
+		add_to_local_cache(process_list, 'oc')
 	return cached_hashes
 
 def ED_check(hash_list, cached_hashes):
 	cached_hashes, unchecked_hashes = cached_check(hash_list, cached_hashes, 'ed')
 	if unchecked_hashes:
 		results = EasyDebridAPI().check_cache(unchecked_hashes)
-		if results:
-			cached_append = cached_hashes.append
-			process_list = []
-			process_append = process_list.append
-			try:
-				results = results['cached']
-				for h, is_cached in zip(unchecked_hashes, results):
-					cached = 'False'
-					if is_cached:
-						cached_append(h)
-						cached = 'True'
-					process_append((h, cached))
-			except:
-				for i in unchecked_hashes: process_append((i, 'False'))
-			add_to_local_cache(process_list, 'ed')
+		try:
+			answers = results['cached']
+			if not isinstance(answers, list): raise TypeError('expected a list')
+		except: return cached_hashes
+		process_list = [(h, 'True' if answer else 'False') for h, answer in zip(unchecked_hashes, answers)]
+		cached_hashes.extend(h for h, state in process_list if state == 'True')
+		add_to_local_cache(process_list, 'ed')
 	return cached_hashes
 
 def TB_check(hash_list, cached_hashes):
 	cached_hashes, unchecked_hashes = cached_check(hash_list, cached_hashes, 'tb')
 	if unchecked_hashes:
 		results = TorBoxAPI().check_cache(unchecked_hashes)
-		if results:
-			cached_append = cached_hashes.append
-			process_list = []
-			process_append = process_list.append
-			try:
-				results = [i['hash'] for i in results['data']]
-				for h in unchecked_hashes:
-					cached = 'False'
-					if h in results:
-						cached_append(h)
-						cached = 'True'
-					process_append((h, cached))
-			except:
-				for i in unchecked_hashes: process_append((i, 'False'))
-			add_to_local_cache(process_list, 'tb')
+		try:
+			data = results['data']
+			if data is None and results.get('success'): data = []  # a successful "nothing cached" may come back as null
+			if not isinstance(data, list): raise TypeError('expected a list')
+			found = {i['hash'] for i in data}
+		except: return cached_hashes
+		process_list = [(h, 'True' if h in found else 'False') for h in unchecked_hashes]
+		cached_hashes.extend(h for h, state in process_list if state == 'True')
+		add_to_local_cache(process_list, 'tb')
 	return cached_hashes

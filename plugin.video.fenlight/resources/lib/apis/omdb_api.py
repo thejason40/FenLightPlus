@@ -6,9 +6,9 @@ from modules.utils import get_datetime, get_current_timestamp
 from modules.kodi_utils import make_session
 # from modules.kodi_utils import logger
 
-url = 'http://www.omdbapi.com/?apikey=%s&i=%s&tomatoes=True&r=xml'
+url = 'https://www.omdbapi.com/?apikey=%s&i=%s&tomatoes=True&r=xml'
 timeout = 20.0
-session = make_session('http://www.omdbapi.com/')
+session = make_session('https://www.omdbapi.com/')
 metascore_icon, imdb_icon, tmdb_icon = 'metacritic.png', 'imdb.png', 'tmdb.png'
 
 class OMDbAPI:

@@ -1,15 +1,28 @@
 # -*- coding: utf-8 -*-
 import socket
 import xbmcgui
+from time import monotonic
 
 ipv6_attempt_timeout = 2.0
 failed_prop = 'fenlight.ipv6_failed'
+recheck_interval = 30.0
+state = {'window': None, 'failed': False, 'next_check': 0.0}
+
+def home_window():
+	if state['window'] is None: state['window'] = xbmcgui.Window(10000)
+	return state['window']
 
 def ipv6_failed():
-	return xbmcgui.Window(10000).getProperty(failed_prop) == 'true'
+	if state['failed']: return True
+	now = monotonic()
+	if now < state['next_check']: return False
+	state['next_check'] = now + recheck_interval
+	state['failed'] = home_window().getProperty(failed_prop) == 'true'
+	return state['failed']
 
 def mark_ipv6_failed():
-	xbmcgui.Window(10000).setProperty(failed_prop, 'true')
+	state['failed'] = True
+	home_window().setProperty(failed_prop, 'true')
 
 def explicit_timeout(timeout):
 	return timeout is None or isinstance(timeout, (int, float))
