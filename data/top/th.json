@@ -1,13 +1,13 @@
 {
   "country": "th",
-  "generatedAt": "2026-12-07T20:46:11+00:00",
+  "generatedAt": "2026-12-08T19:31:18+00:00",
   "attribution": {
     "text": "Streaming data by Movie of the Night (Streaming Availability API)",
     "url": "https://www.movieofthenight.com/about/api"
   },
   "services": {
     "netflix": {
-      "fetchedAt": "2026-12-07T20:46:11+00:00",
+      "fetchedAt": "2026-12-08T19:31:18+00:00",
       "items": [
         {
           "rank": 1,
@@ -20,15 +20,6 @@
         },
         {
           "rank": 2,
-          "type": "series",
-          "typeRank": 2,
-          "title": "Necromancer",
-          "year": 2026,
-          "imdbId": "tt35019253",
-          "tmdbId": "tv/311141"
-        },
-        {
-          "rank": 3,
           "type": "movie",
           "typeRank": 1,
           "title": "Colony",
@@ -37,34 +28,7 @@
           "tmdbId": "movie/1375646"
         },
         {
-          "rank": 4,
-          "type": "series",
-          "typeRank": 3,
-          "title": "Trinity",
-          "year": 2026,
-          "imdbId": "tt37433759",
-          "tmdbId": "tv/294607"
-        },
-        {
-          "rank": 5,
-          "type": "series",
-          "typeRank": 4,
-          "title": "Fool Night",
-          "year": 2026,
-          "imdbId": "tt43613803",
-          "tmdbId": "tv/326247"
-        },
-        {
-          "rank": 6,
-          "type": "series",
-          "typeRank": 5,
-          "title": "The Melody of Love",
-          "year": 2026,
-          "imdbId": "tt36596607",
-          "tmdbId": "tv/274660"
-        },
-        {
-          "rank": 7,
+          "rank": 3,
           "type": "movie",
           "typeRank": 2,
           "title": "Spider-Man: Brand New Day",
@@ -73,7 +37,61 @@
           "tmdbId": "movie/969681"
         },
         {
+          "rank": 4,
+          "type": "series",
+          "typeRank": 2,
+          "title": "Necromancer",
+          "year": 2026,
+          "imdbId": "tt35019253",
+          "tmdbId": "tv/311141"
+        },
+        {
+          "rank": 5,
+          "type": "series",
+          "typeRank": 3,
+          "title": "Trinity",
+          "year": 2026,
+          "imdbId": "tt37433759",
+          "tmdbId": "tv/294607"
+        },
+        {
+          "rank": 6,
+          "type": "series",
+          "typeRank": 4,
+          "title": "Fool Night",
+          "year": 2026,
+          "imdbId": "tt43613803",
+          "tmdbId": "tv/326247"
+        },
+        {
+          "rank": 7,
+          "type": "movie",
+          "typeRank": 3,
+          "title": "Worldbreaker",
+          "year": 2025,
+          "imdbId": "tt14264694",
+          "tmdbId": "movie/1196067"
+        },
+        {
           "rank": 8,
+          "type": "movie",
+          "typeRank": 4,
+          "title": "Steps",
+          "year": 2026,
+          "imdbId": "tt14413964",
+          "tmdbId": "movie/1595124"
+        },
+        {
+          "rank": 9,
+          "type": "series",
+          "typeRank": 5,
+          "title": "The Melody of Love",
+          "year": 2026,
+          "imdbId": "tt36596607",
+          "tmdbId": "tv/274660"
+        },
+        {
+          "rank": 10,
           "type": "series",
           "typeRank": 6,
           "title": "Sunshine through the Rain",
@@ -82,7 +100,7 @@
           "tmdbId": "tv/307853"
         },
         {
-          "rank": 9,
+          "rank": 11,
           "type": "series",
           "typeRank": 7,
           "title": "Where the Mask Ends",
@@ -91,45 +109,27 @@
           "tmdbId": "tv/300146"
         },
         {
-          "rank": 10,
-          "type": "series",
-          "typeRank": 8,
-          "title": "Firefly Wedding",
-          "year": 2026,
-          "imdbId": "tt39394153",
-          "tmdbId": "tv/320909"
-        },
-        {
-          "rank": 11,
-          "type": "series",
-          "typeRank": 9,
-          "title": "Dead-End Job",
-          "year": 2026,
-          "imdbId": "tt36458668",
-          "tmdbId": "tv/289517"
-        },
-        {
           "rank": 12,
           "type": "movie",
-          "typeRank": 3,
-          "title": "Steps",
-          "year": 2026,
-          "imdbId": "tt14413964",
-          "tmdbId": "movie/1595124"
-        },
-        {
-          "rank": 13,
-          "type": "movie",
-          "typeRank": 4,
+          "typeRank": 5,
           "title": "In a Holidaze",
           "year": 2026,
           "imdbId": "tt34691287",
           "tmdbId": "movie/1588626"
         },
         {
+          "rank": 13,
+          "type": "movie",
+          "typeRank": 6,
+          "title": "V",
+          "year": 2026,
+          "imdbId": "tt38775487",
+          "tmdbId": "movie/1567937"
+        },
+        {
           "rank": 14,
           "type": "movie",
-          "typeRank": 5,
+          "typeRank": 7,
           "title": "Crayon Shinchan the Movie: Super Hot! The Spicy Kasukabe Dancers",
           "year": 2025,
           "imdbId": "tt35009463",
@@ -138,7 +138,7 @@
         {
           "rank": 15,
           "type": "movie",
-          "typeRank": 6,
+          "typeRank": 8,
           "title": "Overacting",
           "year": 2026,
           "imdbId": "tt39750664",
@@ -146,24 +146,15 @@
         },
         {
           "rank": 16,
-          "type": "movie",
-          "typeRank": 7,
-          "title": "The Hunchback, Soul of Paris",
+          "type": "series",
+          "typeRank": 8,
+          "title": "Firefly Wedding",
           "year": 2026,
-          "imdbId": "tt37267166",
-          "tmdbId": "movie/1480665"
+          "imdbId": "tt39394153",
+          "tmdbId": "tv/320909"
         },
         {
           "rank": 17,
-          "type": "movie",
-          "typeRank": 8,
-          "title": "One Year to Live, Buy a Man",
-          "year": 2026,
-          "imdbId": "tt39400541",
-          "tmdbId": "movie/1654940"
-        },
-        {
-          "rank": 18,
           "type": "movie",
           "typeRank": 9,
           "title": "My Crazy Feminist Girlfriend",
@@ -172,18 +163,27 @@
           "tmdbId": "movie/1591961"
         },
         {
+          "rank": 18,
+          "type": "series",
+          "typeRank": 9,
+          "title": "Dead-End Job",
+          "year": 2026,
+          "imdbId": "tt36458668",
+          "tmdbId": "tv/289517"
+        },
+        {
           "rank": 19,
           "type": "movie",
           "typeRank": 10,
-          "title": "The Mosquito Bowl",
+          "title": "One Year to Live, Buy a Man",
           "year": 2026,
-          "imdbId": "tt36413910",
-          "tmdbId": "movie/1458300"
+          "imdbId": "tt39400541",
+          "tmdbId": "movie/1654940"
         }
       ]
     },
     "prime": {
-      "fetchedAt": "2026-12-07T20:46:11+00:00",
+      "fetchedAt": "2026-12-08T19:31:18+00:00",
       "items": [
         {
           "rank": 1,
@@ -223,21 +223,21 @@
         },
         {
           "rank": 5,
-          "type": "series",
-          "typeRank": 3,
-          "title": "Undercover: Caught on Tape",
-          "year": 2024,
-          "imdbId": "tt17524192",
-          "tmdbId": "tv/243357"
-        },
-        {
-          "rank": 6,
           "type": "movie",
           "typeRank": 3,
           "title": "The Hunger Games: Catching Fire",
           "year": 2013,
           "imdbId": "tt1951264",
           "tmdbId": "movie/101299"
+        },
+        {
+          "rank": 6,
+          "type": "series",
+          "typeRank": 3,
+          "title": "Undercover: Caught on Tape",
+          "year": 2024,
+          "imdbId": "tt17524192",
+          "tmdbId": "tv/243357"
         },
         {
           "rank": 7,
@@ -261,10 +261,10 @@
           "rank": 9,
           "type": "movie",
           "typeRank": 5,
-          "title": "Sakamoto Days",
-          "year": 2026,
-          "imdbId": "tt38488719",
-          "tmdbId": "movie/1548708"
+          "title": "The Housemaid",
+          "year": 2025,
+          "imdbId": "tt27543632",
+          "tmdbId": "movie/1368166"
         },
         {
           "rank": 10,
@@ -279,19 +279,19 @@
           "rank": 11,
           "type": "movie",
           "typeRank": 6,
-          "title": "The Housemaid",
-          "year": 2025,
-          "imdbId": "tt27543632",
-          "tmdbId": "movie/1368166"
+          "title": "Apocalypse Z: New World",
+          "year": 2026,
+          "imdbId": "tt37522541",
+          "tmdbId": "movie/1507696"
         },
         {
           "rank": 12,
           "type": "series",
           "typeRank": 6,
-          "title": "The Terminal List",
-          "year": 2022,
-          "imdbId": "tt11743610",
-          "tmdbId": "tv/120911"
+          "title": "Neagley",
+          "year": 2026,
+          "imdbId": "tt33539520",
+          "tmdbId": "tv/273207"
         },
         {
           "rank": 13,
@@ -306,42 +306,42 @@
           "rank": 14,
           "type": "series",
           "typeRank": 7,
+          "title": "The Terminal List",
+          "year": 2022,
+          "imdbId": "tt11743610",
+          "tmdbId": "tv/120911"
+        },
+        {
+          "rank": 15,
+          "type": "movie",
+          "typeRank": 8,
+          "title": "Sakamoto Days",
+          "year": 2026,
+          "imdbId": "tt38488719",
+          "tmdbId": "movie/1548708"
+        },
+        {
+          "rank": 16,
+          "type": "series",
+          "typeRank": 8,
           "title": "No Gain No Love",
           "year": 2024,
           "imdbId": "tt32981987",
           "tmdbId": "tv/229480"
         },
         {
-          "rank": 15,
-          "type": "movie",
-          "typeRank": 8,
-          "title": "Apocalypse Z: New World",
-          "year": 2026,
-          "imdbId": "tt37522541",
-          "tmdbId": "movie/1507696"
-        },
-        {
-          "rank": 16,
-          "type": "series",
-          "typeRank": 8,
-          "title": "Reacher",
-          "year": 2022,
-          "imdbId": "tt9288030",
-          "tmdbId": "tv/108978"
-        },
-        {
           "rank": 17,
           "type": "movie",
           "typeRank": 9,
-          "title": "Backrooms",
-          "year": 2026,
-          "imdbId": "tt26657236",
-          "tmdbId": "movie/1083381"
+          "title": "Harry Potter and the Chamber of Secrets",
+          "year": 2002,
+          "imdbId": "tt0295297",
+          "tmdbId": "movie/672"
         }
       ]
     },
     "hbo": {
-      "fetchedAt": "2026-12-07T20:46:11+00:00",
+      "fetchedAt": "2026-12-08T19:31:18+00:00",
       "items": [
         {
           "rank": 1,
@@ -526,7 +526,7 @@
       ]
     },
     "apple": {
-      "fetchedAt": "2026-12-07T20:46:11+00:00",
+      "fetchedAt": "2026-12-08T19:31:18+00:00",
       "items": [
         {
           "rank": 1,
@@ -548,21 +548,21 @@
         },
         {
           "rank": 3,
-          "type": "series",
-          "typeRank": 3,
-          "title": "Nocturne",
-          "year": 2026,
-          "imdbId": "tt26598805",
-          "tmdbId": "tv/292741"
-        },
-        {
-          "rank": 4,
           "type": "movie",
           "typeRank": 1,
           "title": "F1",
           "year": 2025,
           "imdbId": "tt16311594",
           "tmdbId": "movie/911430"
+        },
+        {
+          "rank": 4,
+          "type": "series",
+          "typeRank": 3,
+          "title": "Nocturne",
+          "year": 2026,
+          "imdbId": "tt26598805",
+          "tmdbId": "tv/292741"
         },
         {
           "rank": 5,
@@ -577,31 +577,22 @@
           "rank": 6,
           "type": "series",
           "typeRank": 5,
-          "title": "Stick",
-          "year": 2025,
-          "imdbId": "tt31710249",
-          "tmdbId": "tv/248830"
-        },
-        {
-          "rank": 7,
-          "type": "series",
-          "typeRank": 6,
           "title": "Silo",
           "year": 2023,
           "imdbId": "tt14688458",
           "tmdbId": "tv/125988"
         },
         {
-          "rank": 8,
-          "type": "movie",
-          "typeRank": 2,
-          "title": "Way of the Warrior Kid",
-          "year": 2026,
-          "imdbId": "tt32213169",
-          "tmdbId": "movie/1280115"
+          "rank": 7,
+          "type": "series",
+          "typeRank": 6,
+          "title": "Stick",
+          "year": 2025,
+          "imdbId": "tt31710249",
+          "tmdbId": "tv/248830"
         },
         {
-          "rank": 9,
+          "rank": 8,
           "type": "series",
           "typeRank": 7,
           "title": "Ted Lasso",
@@ -610,7 +601,7 @@
           "tmdbId": "tv/97546"
         },
         {
-          "rank": 10,
+          "rank": 9,
           "type": "series",
           "typeRank": 8,
           "title": "Monarch: Legacy of Monsters",
@@ -619,34 +610,25 @@
           "tmdbId": "tv/202411"
         },
         {
-          "rank": 11,
-          "type": "series",
-          "typeRank": 9,
-          "title": "Dark Matter",
-          "year": 2024,
-          "imdbId": "tt19231492",
-          "tmdbId": "tv/196322"
-        },
-        {
-          "rank": 12,
-          "type": "series",
-          "typeRank": 10,
-          "title": "Severance",
-          "year": 2022,
-          "imdbId": "tt11280740",
-          "tmdbId": "tv/95396"
-        },
-        {
-          "rank": 13,
+          "rank": 10,
           "type": "movie",
-          "typeRank": 3,
+          "typeRank": 2,
           "title": "Eternity",
           "year": 2025,
           "imdbId": "tt24950660",
           "tmdbId": "movie/1259102"
         },
         {
-          "rank": 14,
+          "rank": 11,
+          "type": "movie",
+          "typeRank": 3,
+          "title": "Way of the Warrior Kid",
+          "year": 2026,
+          "imdbId": "tt32213169",
+          "tmdbId": "movie/1280115"
+        },
+        {
+          "rank": 12,
           "type": "movie",
           "typeRank": 4,
           "title": "Matchbox the Movie",
@@ -655,7 +637,7 @@
           "tmdbId": "movie/1148365"
         },
         {
-          "rank": 15,
+          "rank": 13,
           "type": "movie",
           "typeRank": 5,
           "title": "The Gorge",
@@ -664,7 +646,7 @@
           "tmdbId": "movie/950396"
         },
         {
-          "rank": 16,
+          "rank": 14,
           "type": "movie",
           "typeRank": 6,
           "title": "Wolfs",
@@ -673,25 +655,34 @@
           "tmdbId": "movie/877817"
         },
         {
-          "rank": 17,
+          "rank": 15,
           "type": "movie",
           "typeRank": 7,
-          "title": "Mayday",
-          "year": 2026,
-          "imdbId": "tt28014327",
-          "tmdbId": "movie/1137844"
-        },
-        {
-          "rank": 18,
-          "type": "movie",
-          "typeRank": 8,
           "title": "Luck",
           "year": 2022,
           "imdbId": "tt7214954",
           "tmdbId": "movie/585511"
         },
         {
-          "rank": 19,
+          "rank": 16,
+          "type": "movie",
+          "typeRank": 8,
+          "title": "Mayday",
+          "year": 2026,
+          "imdbId": "tt28014327",
+          "tmdbId": "movie/1137844"
+        },
+        {
+          "rank": 17,
+          "type": "series",
+          "typeRank": 9,
+          "title": "Dark Matter",
+          "year": 2024,
+          "imdbId": "tt19231492",
+          "tmdbId": "tv/196322"
+        },
+        {
+          "rank": 18,
           "type": "movie",
           "typeRank": 9,
           "title": "Greyhound",
@@ -700,13 +691,22 @@
           "tmdbId": "movie/516486"
         },
         {
+          "rank": 19,
+          "type": "series",
+          "typeRank": 10,
+          "title": "Severance",
+          "year": 2022,
+          "imdbId": "tt11280740",
+          "tmdbId": "tv/95396"
+        },
+        {
           "rank": 20,
           "type": "movie",
           "typeRank": 10,
-          "title": "Snoopy Presents: 12 Days of Snoopy",
-          "year": 2026,
-          "imdbId": "tt47791876",
-          "tmdbId": "movie/1780407"
+          "title": "Fountain of Youth",
+          "year": 2025,
+          "imdbId": "tt27075958",
+          "tmdbId": "movie/1098006"
         }
       ]
     }
