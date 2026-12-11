@@ -1,13 +1,13 @@
 {
   "country": "ca",
-  "generatedAt": "2026-12-09T22:26:24+00:00",
+  "generatedAt": "2026-12-11T00:09:58+00:00",
   "attribution": {
     "text": "Streaming data by Movie of the Night (Streaming Availability API)",
     "url": "https://www.movieofthenight.com/about/api"
   },
   "services": {
     "netflix": {
-      "fetchedAt": "2026-12-09T22:26:24+00:00",
+      "fetchedAt": "2026-12-11T00:09:58+00:00",
       "items": [
         {
           "rank": 1,
@@ -20,15 +20,6 @@
         },
         {
           "rank": 2,
-          "type": "movie",
-          "typeRank": 1,
-          "title": "In a Holidaze",
-          "year": 2026,
-          "imdbId": "tt34691287",
-          "tmdbId": "movie/1588626"
-        },
-        {
-          "rank": 3,
           "type": "series",
           "typeRank": 2,
           "title": "Trinity",
@@ -37,16 +28,7 @@
           "tmdbId": "tv/294607"
         },
         {
-          "rank": 4,
-          "type": "movie",
-          "typeRank": 2,
-          "title": "Mission: Impossible - The Final Reckoning",
-          "year": 2025,
-          "imdbId": "tt9603208",
-          "tmdbId": "movie/575265"
-        },
-        {
-          "rank": 5,
+          "rank": 3,
           "type": "series",
           "typeRank": 3,
           "title": "Pride and Prejudice",
@@ -55,13 +37,31 @@
           "tmdbId": "tv/288672"
         },
         {
-          "rank": 6,
+          "rank": 4,
           "type": "series",
           "typeRank": 4,
-          "title": "Raw",
-          "year": 1993,
-          "imdbId": "tt0185103",
-          "tmdbId": "tv/4656"
+          "title": "FROM",
+          "year": 2022,
+          "imdbId": "tt9813792",
+          "tmdbId": "tv/124364"
+        },
+        {
+          "rank": 5,
+          "type": "movie",
+          "typeRank": 1,
+          "title": "Roofman",
+          "year": 2025,
+          "imdbId": "tt4627382",
+          "tmdbId": "movie/1242419"
+        },
+        {
+          "rank": 6,
+          "type": "movie",
+          "typeRank": 2,
+          "title": "In a Holidaze",
+          "year": 2026,
+          "imdbId": "tt34691287",
+          "tmdbId": "movie/1588626"
         },
         {
           "rank": 7,
@@ -74,6 +74,24 @@
         },
         {
           "rank": 8,
+          "type": "series",
+          "typeRank": 6,
+          "title": "The Trials of Karen Read",
+          "year": 2026,
+          "imdbId": "tt33004920",
+          "tmdbId": "tv/340615"
+        },
+        {
+          "rank": 9,
+          "type": "series",
+          "typeRank": 7,
+          "title": "The Body",
+          "year": 2026,
+          "imdbId": "tt8014982",
+          "tmdbId": "tv/291507"
+        },
+        {
+          "rank": 10,
           "type": "movie",
           "typeRank": 3,
           "title": "The Grinch",
@@ -82,52 +100,52 @@
           "tmdbId": "movie/360920"
         },
         {
-          "rank": 9,
+          "rank": 11,
           "type": "series",
-          "typeRank": 6,
-          "title": "FROM",
-          "year": 2022,
-          "imdbId": "tt9813792",
-          "tmdbId": "tv/124364"
+          "typeRank": 8,
+          "title": "The Hunting Wives",
+          "year": 2025,
+          "imdbId": "tt31038430",
+          "tmdbId": "tv/244447"
         },
         {
-          "rank": 10,
+          "rank": 12,
           "type": "movie",
           "typeRank": 4,
+          "title": "Mission: Impossible - The Final Reckoning",
+          "year": 2025,
+          "imdbId": "tt9603208",
+          "tmdbId": "movie/575265"
+        },
+        {
+          "rank": 13,
+          "type": "series",
+          "typeRank": 9,
+          "title": "The Riot",
+          "year": 2026,
+          "imdbId": "tt38681839",
+          "tmdbId": "tv/338215"
+        },
+        {
+          "rank": 14,
+          "type": "movie",
+          "typeRank": 5,
           "title": "Last Holiday",
           "year": 2006,
           "imdbId": "tt0408985",
           "tmdbId": "movie/17379"
         },
         {
-          "rank": 11,
+          "rank": 15,
           "type": "movie",
-          "typeRank": 5,
+          "typeRank": 6,
           "title": "Daddy's Home 2",
           "year": 2017,
           "imdbId": "tt5657846",
           "tmdbId": "movie/419680"
         },
         {
-          "rank": 12,
-          "type": "series",
-          "typeRank": 7,
-          "title": "The Trials of Karen Read",
-          "year": 2026,
-          "imdbId": "tt33004920",
-          "tmdbId": "tv/340615"
-        },
-        {
-          "rank": 13,
-          "type": "movie",
-          "typeRank": 6,
-          "title": "Guarding Stars",
-          "year": 2026,
-          "imdbId": "tt6611324",
-          "tmdbId": "movie/1551025"
-        },
-        {
-          "rank": 14,
+          "rank": 16,
           "type": "movie",
           "typeRank": 7,
           "title": "The Secret Life of Pets 2",
@@ -136,25 +154,16 @@
           "tmdbId": "movie/412117"
         },
         {
-          "rank": 15,
+          "rank": 17,
           "type": "movie",
           "typeRank": 8,
-          "title": "Panama",
-          "year": 2022,
-          "imdbId": "tt4029412",
-          "tmdbId": "movie/628878"
-        },
-        {
-          "rank": 16,
-          "type": "series",
-          "typeRank": 8,
-          "title": "The Body",
+          "title": "Guarding Stars",
           "year": 2026,
-          "imdbId": "tt8014982",
-          "tmdbId": "tv/291507"
+          "imdbId": "tt6611324",
+          "tmdbId": "movie/1551025"
         },
         {
-          "rank": 17,
+          "rank": 18,
           "type": "movie",
           "typeRank": 9,
           "title": "Flight Risk",
@@ -163,36 +172,18 @@
           "tmdbId": "movie/1126166"
         },
         {
-          "rank": 18,
-          "type": "series",
-          "typeRank": 9,
-          "title": "The Hunting Wives",
-          "year": 2025,
-          "imdbId": "tt31038430",
-          "tmdbId": "tv/244447"
-        },
-        {
           "rank": 19,
           "type": "movie",
           "typeRank": 10,
-          "title": "Steps",
-          "year": 2026,
-          "imdbId": "tt14413964",
-          "tmdbId": "movie/1595124"
-        },
-        {
-          "rank": 20,
-          "type": "series",
-          "typeRank": 10,
-          "title": "WWE NXT",
-          "year": 2010,
-          "imdbId": "tt1601141",
-          "tmdbId": "tv/31991"
+          "title": "Panama",
+          "year": 2022,
+          "imdbId": "tt4029412",
+          "tmdbId": "movie/628878"
         }
       ]
     },
     "prime": {
-      "fetchedAt": "2026-12-09T22:26:24+00:00",
+      "fetchedAt": "2026-12-11T00:09:58+00:00",
       "items": [
         {
           "rank": 1,
@@ -216,13 +207,22 @@
           "rank": 3,
           "type": "series",
           "typeRank": 2,
+          "title": "Maxton Hall – The World Between Us",
+          "year": 2024,
+          "imdbId": "tt27792190",
+          "tmdbId": "tv/250670"
+        },
+        {
+          "rank": 4,
+          "type": "series",
+          "typeRank": 3,
           "title": "Blade Runner 2099",
           "year": 2026,
           "imdbId": "tt18224594",
           "tmdbId": "tv/171802"
         },
         {
-          "rank": 4,
+          "rank": 5,
           "type": "movie",
           "typeRank": 2,
           "title": "Red One",
@@ -231,7 +231,7 @@
           "tmdbId": "movie/845781"
         },
         {
-          "rank": 5,
+          "rank": 6,
           "type": "movie",
           "typeRank": 3,
           "title": "Elf",
@@ -240,22 +240,13 @@
           "tmdbId": "movie/10719"
         },
         {
-          "rank": 6,
+          "rank": 7,
           "type": "movie",
           "typeRank": 4,
           "title": "Clashing Through the Snow",
           "year": 2026,
           "imdbId": "tt39316936",
           "tmdbId": "movie/1611767"
-        },
-        {
-          "rank": 7,
-          "type": "series",
-          "typeRank": 3,
-          "title": "Maxton Hall – The World Between Us",
-          "year": 2024,
-          "imdbId": "tt27792190",
-          "tmdbId": "tv/250670"
         },
         {
           "rank": 8,
@@ -288,19 +279,19 @@
           "rank": 11,
           "type": "series",
           "typeRank": 6,
-          "title": "The Chosen",
-          "year": 2019,
-          "imdbId": "tt5622316",
-          "tmdbId": "tv/85077"
+          "title": "Off Campus",
+          "year": 2026,
+          "imdbId": "tt33546863",
+          "tmdbId": "tv/273240"
         },
         {
           "rank": 12,
           "type": "series",
           "typeRank": 7,
-          "title": "Off Campus",
-          "year": 2026,
-          "imdbId": "tt33546863",
-          "tmdbId": "tv/273240"
+          "title": "The Chosen",
+          "year": 2019,
+          "imdbId": "tt5622316",
+          "tmdbId": "tv/85077"
         },
         {
           "rank": 13,
@@ -368,100 +359,82 @@
       ]
     },
     "disney": {
-      "fetchedAt": "2026-12-09T22:26:24+00:00",
+      "fetchedAt": "2026-12-11T00:09:58+00:00",
       "items": [
         {
           "rank": 1,
           "type": "series",
           "typeRank": 1,
-          "title": "Tracker",
-          "year": 2024,
-          "imdbId": "tt13875494",
-          "tmdbId": "tv/211288"
-        },
-        {
-          "rank": 2,
-          "type": "series",
-          "typeRank": 2,
-          "title": "Percy Jackson and the Olympians",
-          "year": 2023,
-          "imdbId": "tt12324366",
-          "tmdbId": "tv/103540"
-        },
-        {
-          "rank": 3,
-          "type": "series",
-          "typeRank": 3,
-          "title": "The Kardashians",
-          "year": 2022,
-          "imdbId": "tt15791630",
-          "tmdbId": "tv/154521"
-        },
-        {
-          "rank": 4,
-          "type": "series",
-          "typeRank": 4,
-          "title": "The Simpsons",
-          "year": 1989,
-          "imdbId": "tt0096697",
-          "tmdbId": "tv/456"
-        },
-        {
-          "rank": 5,
-          "type": "series",
-          "typeRank": 5,
-          "title": "Abbott Elementary",
-          "year": 2021,
-          "imdbId": "tt14218830",
-          "tmdbId": "tv/125935"
-        },
-        {
-          "rank": 6,
-          "type": "series",
-          "typeRank": 6,
-          "title": "The Secret Lives of Mormon Wives: Orange County",
-          "year": 2026,
-          "imdbId": "tt42006761",
-          "tmdbId": "tv/320507"
-        },
-        {
-          "rank": 7,
-          "type": "series",
-          "typeRank": 7,
           "title": "Only Murders in the Building",
           "year": 2021,
           "imdbId": "tt11691774",
           "tmdbId": "tv/107113"
         },
         {
-          "rank": 8,
+          "rank": 2,
           "type": "series",
-          "typeRank": 8,
+          "typeRank": 2,
           "title": "The Circle",
           "year": 2026,
           "imdbId": "tt49910378",
           "tmdbId": "tv/339503"
         },
         {
-          "rank": 9,
+          "rank": 3,
           "type": "series",
-          "typeRank": 9,
-          "title": "Loki",
-          "year": 2021,
-          "imdbId": "tt9140554",
-          "tmdbId": "tv/84958"
+          "typeRank": 3,
+          "title": "Percy Jackson and the Olympians",
+          "year": 2023,
+          "imdbId": "tt12324366",
+          "tmdbId": "tv/103540"
         },
         {
-          "rank": 10,
+          "rank": 4,
           "type": "series",
-          "typeRank": 10,
+          "typeRank": 4,
+          "title": "The Kardashians",
+          "year": 2022,
+          "imdbId": "tt15791630",
+          "tmdbId": "tv/154521"
+        },
+        {
+          "rank": 5,
+          "type": "series",
+          "typeRank": 5,
+          "title": "Tracker",
+          "year": 2024,
+          "imdbId": "tt13875494",
+          "tmdbId": "tv/211288"
+        },
+        {
+          "rank": 6,
+          "type": "series",
+          "typeRank": 6,
+          "title": "Abbott Elementary",
+          "year": 2021,
+          "imdbId": "tt14218830",
+          "tmdbId": "tv/125935"
+        },
+        {
+          "rank": 7,
+          "type": "series",
+          "typeRank": 7,
           "title": "VisionQuest",
           "year": 2026,
           "imdbId": "tt23112594",
           "tmdbId": "tv/213375"
         },
         {
-          "rank": 11,
+          "rank": 8,
+          "type": "series",
+          "typeRank": 8,
+          "title": "The Secret Lives of Mormon Wives: Orange County",
+          "year": 2026,
+          "imdbId": "tt42006761",
+          "tmdbId": "tv/320507"
+        },
+        {
+          "rank": 9,
           "type": "movie",
           "typeRank": 1,
           "title": "Home Alone",
@@ -470,7 +443,7 @@
           "tmdbId": "movie/771"
         },
         {
-          "rank": 12,
+          "rank": 10,
           "type": "movie",
           "typeRank": 2,
           "title": "Home Alone 2: Lost in New York",
@@ -479,81 +452,81 @@
           "tmdbId": "movie/772"
         },
         {
-          "rank": 13,
+          "rank": 11,
           "type": "movie",
           "typeRank": 3,
-          "title": "Diary of a Wimpy Kid Christmas: Cabin Fever",
-          "year": 2023,
-          "imdbId": "tt29033964",
-          "tmdbId": "movie/1123093"
-        },
-        {
-          "rank": 14,
-          "type": "movie",
-          "typeRank": 4,
-          "title": "The Dog Stars",
-          "year": 2026,
-          "imdbId": "tt21285562",
-          "tmdbId": "movie/1384216"
-        },
-        {
-          "rank": 15,
-          "type": "movie",
-          "typeRank": 5,
-          "title": "On the Fort Day of Christmas: A Bob's Burgers Holiday Short",
-          "year": 2026,
-          "imdbId": "tt43711668",
-          "tmdbId": "movie/1794619"
-        },
-        {
-          "rank": 16,
-          "type": "movie",
-          "typeRank": 6,
           "title": "The Grinch",
           "year": 2018,
           "imdbId": "tt2709692",
           "tmdbId": "movie/360920"
         },
         {
-          "rank": 17,
+          "rank": 12,
           "type": "movie",
-          "typeRank": 7,
+          "typeRank": 4,
+          "title": "Diary of a Wimpy Kid Christmas: Cabin Fever",
+          "year": 2023,
+          "imdbId": "tt29033964",
+          "tmdbId": "movie/1123093"
+        },
+        {
+          "rank": 13,
+          "type": "movie",
+          "typeRank": 5,
           "title": "How the Grinch Stole Christmas",
           "year": 2000,
           "imdbId": "tt0170016",
           "tmdbId": "movie/8871"
         },
         {
-          "rank": 18,
+          "rank": 14,
           "type": "movie",
-          "typeRank": 8,
+          "typeRank": 6,
           "title": "The Santa Clause",
           "year": 1994,
           "imdbId": "tt0111070",
           "tmdbId": "movie/11395"
         },
         {
-          "rank": 19,
+          "rank": 15,
           "type": "movie",
-          "typeRank": 9,
-          "title": "Family Guy The Peter Clause",
+          "typeRank": 7,
+          "title": "The Dog Stars",
           "year": 2026,
-          "imdbId": "tt43677787",
-          "tmdbId": "movie/1827764"
+          "imdbId": "tt21285562",
+          "tmdbId": "movie/1384216"
         },
         {
-          "rank": 20,
+          "rank": 16,
+          "type": "movie",
+          "typeRank": 8,
+          "title": "On the Fort Day of Christmas: A Bob's Burgers Holiday Short",
+          "year": 2026,
+          "imdbId": "tt43711668",
+          "tmdbId": "movie/1794619"
+        },
+        {
+          "rank": 17,
+          "type": "movie",
+          "typeRank": 9,
+          "title": "Avengers: Endgame",
+          "year": 2019,
+          "imdbId": "tt4154796",
+          "tmdbId": "movie/299534"
+        },
+        {
+          "rank": 18,
           "type": "movie",
           "typeRank": 10,
-          "title": "Mickey's Home Alone",
-          "year": 2026,
-          "imdbId": "tt43589736",
-          "tmdbId": "movie/1715686"
+          "title": "The Santa Clause 2",
+          "year": 2002,
+          "imdbId": "tt0304669",
+          "tmdbId": "movie/9021"
         }
       ]
     },
     "apple": {
-      "fetchedAt": "2026-12-09T22:26:24+00:00",
+      "fetchedAt": "2026-12-11T00:09:58+00:00",
       "items": [
         {
           "rank": 1,
@@ -640,19 +613,19 @@
           "rank": 10,
           "type": "movie",
           "typeRank": 1,
-          "title": "Way of the Warrior Kid",
-          "year": 2026,
-          "imdbId": "tt32213169",
-          "tmdbId": "movie/1280115"
+          "title": "A Charlie Brown Christmas",
+          "year": 1965,
+          "imdbId": "tt0059026",
+          "tmdbId": "movie/13187"
         },
         {
           "rank": 11,
           "type": "movie",
           "typeRank": 2,
-          "title": "A Charlie Brown Christmas",
-          "year": 1965,
-          "imdbId": "tt0059026",
-          "tmdbId": "movie/13187"
+          "title": "Way of the Warrior Kid",
+          "year": 2026,
+          "imdbId": "tt32213169",
+          "tmdbId": "movie/1280115"
         },
         {
           "rank": 12,
@@ -685,37 +658,37 @@
           "rank": 15,
           "type": "movie",
           "typeRank": 6,
-          "title": "Wolfs",
-          "year": 2024,
-          "imdbId": "tt14257582",
-          "tmdbId": "movie/877817"
-        },
-        {
-          "rank": 16,
-          "type": "movie",
-          "typeRank": 7,
           "title": "Fraggle Rock: A Holiday Gift",
           "year": 2026,
           "imdbId": "tt50901529",
           "tmdbId": "movie/1801852"
         },
         {
+          "rank": 16,
+          "type": "movie",
+          "typeRank": 7,
+          "title": "Wolfs",
+          "year": 2024,
+          "imdbId": "tt14257582",
+          "tmdbId": "movie/877817"
+        },
+        {
           "rank": 17,
           "type": "movie",
           "typeRank": 8,
-          "title": "Matchbox the Movie",
-          "year": 2026,
-          "imdbId": "tt28498219",
-          "tmdbId": "movie/1148365"
+          "title": "F1",
+          "year": 2025,
+          "imdbId": "tt16311594",
+          "tmdbId": "movie/911430"
         },
         {
           "rank": 18,
           "type": "movie",
           "typeRank": 9,
-          "title": "F1",
-          "year": 2025,
-          "imdbId": "tt16311594",
-          "tmdbId": "movie/911430"
+          "title": "Tenzing",
+          "year": 2026,
+          "imdbId": "tt6262770",
+          "tmdbId": "movie/1288069"
         },
         {
           "rank": 19,
@@ -730,96 +703,96 @@
           "rank": 20,
           "type": "movie",
           "typeRank": 10,
-          "title": "Tenzing",
+          "title": "Matchbox the Movie",
           "year": 2026,
-          "imdbId": "tt6262770",
-          "tmdbId": "movie/1288069"
+          "imdbId": "tt28498219",
+          "tmdbId": "movie/1148365"
         }
       ]
     },
     "crave": {
-      "fetchedAt": "2026-12-09T22:26:24+00:00",
+      "fetchedAt": "2026-12-11T00:09:58+00:00",
       "items": [
         {
           "rank": 1,
           "type": "series",
           "typeRank": 1,
-          "title": "The Gilded Age",
-          "year": 2022,
-          "imdbId": "tt4406178",
-          "tmdbId": "tv/81723"
-        },
-        {
-          "rank": 2,
-          "type": "series",
-          "typeRank": 2,
           "title": "Love Island Australia",
           "year": 2018,
           "imdbId": "tt8467296",
           "tmdbId": "tv/79792"
         },
         {
-          "rank": 3,
+          "rank": 2,
           "type": "series",
-          "typeRank": 3,
-          "title": "The Voice",
-          "year": 2011,
-          "imdbId": "tt1839337",
-          "tmdbId": "tv/37678"
-        },
-        {
-          "rank": 4,
-          "type": "series",
-          "typeRank": 4,
+          "typeRank": 2,
           "title": "The Hunting Wives",
           "year": 2025,
           "imdbId": "tt31038430",
           "tmdbId": "tv/244447"
         },
         {
+          "rank": 3,
+          "type": "series",
+          "typeRank": 3,
+          "title": "The Gilded Age",
+          "year": 2022,
+          "imdbId": "tt4406178",
+          "tmdbId": "tv/81723"
+        },
+        {
+          "rank": 4,
+          "type": "series",
+          "typeRank": 4,
+          "title": "The Voice",
+          "year": 2011,
+          "imdbId": "tt1839337",
+          "tmdbId": "tv/37678"
+        },
+        {
           "rank": 5,
           "type": "series",
           "typeRank": 5,
-          "title": "Saturday Night Live",
-          "year": 1975,
-          "imdbId": "tt0072562",
-          "tmdbId": "tv/1667"
+          "title": "Best Medicine",
+          "year": 2026,
+          "imdbId": "tt36885662",
+          "tmdbId": "tv/291084"
         },
         {
           "rank": 6,
           "type": "series",
           "typeRank": 6,
-          "title": "Tracker",
-          "year": 2024,
-          "imdbId": "tt13875494",
-          "tmdbId": "tv/211288"
-        },
-        {
-          "rank": 7,
-          "type": "series",
-          "typeRank": 7,
           "title": "Yellowjackets",
           "year": 2021,
           "imdbId": "tt11041332",
           "tmdbId": "tv/117488"
         },
         {
+          "rank": 7,
+          "type": "series",
+          "typeRank": 7,
+          "title": "Saturday Night Live",
+          "year": 1975,
+          "imdbId": "tt0072562",
+          "tmdbId": "tv/1667"
+        },
+        {
           "rank": 8,
           "type": "series",
           "typeRank": 8,
-          "title": "St. Denis Medical",
+          "title": "Tracker",
           "year": 2024,
-          "imdbId": "tt21433690",
-          "tmdbId": "tv/251941"
+          "imdbId": "tt13875494",
+          "tmdbId": "tv/211288"
         },
         {
           "rank": 9,
           "type": "movie",
           "typeRank": 1,
-          "title": "Violent Night",
-          "year": 2022,
-          "imdbId": "tt12003946",
-          "tmdbId": "movie/899112"
+          "title": "Christmas with the Kranks",
+          "year": 2004,
+          "imdbId": "tt0388419",
+          "tmdbId": "movie/13673"
         }
       ]
     }
