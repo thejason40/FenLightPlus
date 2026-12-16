@@ -1,25 +1,16 @@
 {
   "country": "au",
-  "generatedAt": "2026-12-15T03:36:09+00:00",
+  "generatedAt": "2026-12-16T02:56:27+00:00",
   "attribution": {
     "text": "Streaming data by Movie of the Night (Streaming Availability API)",
     "url": "https://www.movieofthenight.com/about/api"
   },
   "services": {
     "netflix": {
-      "fetchedAt": "2026-12-15T03:36:09+00:00",
+      "fetchedAt": "2026-12-16T02:56:27+00:00",
       "items": [
         {
           "rank": 1,
-          "type": "series",
-          "typeRank": 1,
-          "title": "The Murder of JonBenét Ramsey",
-          "year": 2026,
-          "imdbId": "tt31614143",
-          "tmdbId": "tv/270596"
-        },
-        {
-          "rank": 2,
           "type": "movie",
           "typeRank": 1,
           "title": "Bad Day",
@@ -28,43 +19,7 @@
           "tmdbId": "movie/1515392"
         },
         {
-          "rank": 3,
-          "type": "series",
-          "typeRank": 2,
-          "title": "Pride and Prejudice",
-          "year": 2026,
-          "imdbId": "tt36475261",
-          "tmdbId": "tv/288672"
-        },
-        {
-          "rank": 4,
-          "type": "series",
-          "typeRank": 3,
-          "title": "Trinity",
-          "year": 2026,
-          "imdbId": "tt37433759",
-          "tmdbId": "tv/294607"
-        },
-        {
-          "rank": 5,
-          "type": "series",
-          "typeRank": 4,
-          "title": "Selling Sunset",
-          "year": 2019,
-          "imdbId": "tt9817298",
-          "tmdbId": "tv/87826"
-        },
-        {
-          "rank": 6,
-          "type": "series",
-          "typeRank": 5,
-          "title": "Raw",
-          "year": 1993,
-          "imdbId": "tt0185103",
-          "tmdbId": "tv/4656"
-        },
-        {
-          "rank": 7,
+          "rank": 2,
           "type": "movie",
           "typeRank": 2,
           "title": "The Grinch",
@@ -73,7 +28,7 @@
           "tmdbId": "movie/360920"
         },
         {
-          "rank": 8,
+          "rank": 3,
           "type": "movie",
           "typeRank": 3,
           "title": "In a Holidaze",
@@ -82,7 +37,43 @@
           "tmdbId": "movie/1588626"
         },
         {
-          "rank": 9,
+          "rank": 4,
+          "type": "series",
+          "typeRank": 1,
+          "title": "The Murder of JonBenét Ramsey",
+          "year": 2026,
+          "imdbId": "tt31614143",
+          "tmdbId": "tv/270596"
+        },
+        {
+          "rank": 5,
+          "type": "series",
+          "typeRank": 2,
+          "title": "Pride and Prejudice",
+          "year": 2026,
+          "imdbId": "tt36475261",
+          "tmdbId": "tv/288672"
+        },
+        {
+          "rank": 6,
+          "type": "series",
+          "typeRank": 3,
+          "title": "Trinity",
+          "year": 2026,
+          "imdbId": "tt37433759",
+          "tmdbId": "tv/294607"
+        },
+        {
+          "rank": 7,
+          "type": "series",
+          "typeRank": 4,
+          "title": "Selling Sunset",
+          "year": 2019,
+          "imdbId": "tt9817298",
+          "tmdbId": "tv/87826"
+        },
+        {
+          "rank": 8,
           "type": "movie",
           "typeRank": 4,
           "title": "Devil in a Blue Dress",
@@ -91,7 +82,7 @@
           "tmdbId": "movie/8512"
         },
         {
-          "rank": 10,
+          "rank": 9,
           "type": "movie",
           "typeRank": 5,
           "title": "Nobody",
@@ -100,22 +91,31 @@
           "tmdbId": "movie/615457"
         },
         {
-          "rank": 11,
-          "type": "movie",
-          "typeRank": 6,
-          "title": "Harold and the Purple Crayon",
-          "year": 2024,
-          "imdbId": "tt1609486",
-          "tmdbId": "movie/826510"
+          "rank": 10,
+          "type": "series",
+          "typeRank": 5,
+          "title": "Raw",
+          "year": 1993,
+          "imdbId": "tt0185103",
+          "tmdbId": "tv/4656"
         },
         {
-          "rank": 12,
+          "rank": 11,
           "type": "series",
           "typeRank": 6,
           "title": "The Body",
           "year": 2026,
           "imdbId": "tt8014982",
           "tmdbId": "tv/291507"
+        },
+        {
+          "rank": 12,
+          "type": "movie",
+          "typeRank": 6,
+          "title": "Harold and the Purple Crayon",
+          "year": 2024,
+          "imdbId": "tt1609486",
+          "tmdbId": "movie/826510"
         },
         {
           "rank": 13,
@@ -183,7 +183,7 @@
       ]
     },
     "prime": {
-      "fetchedAt": "2026-12-15T03:36:09+00:00",
+      "fetchedAt": "2026-12-16T02:56:27+00:00",
       "items": [
         {
           "rank": 1,
@@ -368,34 +368,34 @@
       ]
     },
     "disney": {
-      "fetchedAt": "2026-12-15T03:36:09+00:00",
+      "fetchedAt": "2026-12-16T02:56:27+00:00",
       "items": [
         {
           "rank": 1,
           "type": "series",
           "typeRank": 1,
+          "title": "Only Murders in the Building",
+          "year": 2021,
+          "imdbId": "tt11691774",
+          "tmdbId": "tv/107113"
+        },
+        {
+          "rank": 2,
+          "type": "series",
+          "typeRank": 2,
           "title": "Percy Jackson and the Olympians",
           "year": 2023,
           "imdbId": "tt12324366",
           "tmdbId": "tv/103540"
         },
         {
-          "rank": 2,
+          "rank": 3,
           "type": "series",
-          "typeRank": 2,
+          "typeRank": 3,
           "title": "The Kardashians",
           "year": 2022,
           "imdbId": "tt15791630",
           "tmdbId": "tv/154521"
-        },
-        {
-          "rank": 3,
-          "type": "series",
-          "typeRank": 3,
-          "title": "Only Murders in the Building",
-          "year": 2021,
-          "imdbId": "tt11691774",
-          "tmdbId": "tv/107113"
         },
         {
           "rank": 4,
@@ -419,19 +419,19 @@
           "rank": 6,
           "type": "series",
           "typeRank": 6,
-          "title": "Abbott Elementary",
-          "year": 2021,
-          "imdbId": "tt14218830",
-          "tmdbId": "tv/125935"
+          "title": "VisionQuest",
+          "year": 2026,
+          "imdbId": "tt23112594",
+          "tmdbId": "tv/213375"
         },
         {
           "rank": 7,
           "type": "series",
           "typeRank": 7,
-          "title": "VisionQuest",
-          "year": 2026,
-          "imdbId": "tt23112594",
-          "tmdbId": "tv/213375"
+          "title": "Abbott Elementary",
+          "year": 2021,
+          "imdbId": "tt14218830",
+          "tmdbId": "tv/125935"
         },
         {
           "rank": 8,
@@ -473,37 +473,37 @@
           "rank": 12,
           "type": "movie",
           "typeRank": 3,
-          "title": "The Grinch",
-          "year": 2018,
-          "imdbId": "tt2709692",
-          "tmdbId": "movie/360920"
-        },
-        {
-          "rank": 13,
-          "type": "movie",
-          "typeRank": 4,
           "title": "Avengers: Endgame",
           "year": 2019,
           "imdbId": "tt4154796",
           "tmdbId": "movie/299534"
         },
         {
+          "rank": 13,
+          "type": "movie",
+          "typeRank": 4,
+          "title": "The Grinch",
+          "year": 2018,
+          "imdbId": "tt2709692",
+          "tmdbId": "movie/360920"
+        },
+        {
           "rank": 14,
           "type": "movie",
           "typeRank": 5,
-          "title": "The Santa Clause",
-          "year": 1994,
-          "imdbId": "tt0111070",
-          "tmdbId": "movie/11395"
+          "title": "The Fantastic 4: First Steps",
+          "year": 2025,
+          "imdbId": "tt10676052",
+          "tmdbId": "movie/617126"
         },
         {
           "rank": 15,
           "type": "movie",
           "typeRank": 6,
-          "title": "The Fantastic 4: First Steps",
-          "year": 2025,
-          "imdbId": "tt10676052",
-          "tmdbId": "movie/617126"
+          "title": "The Santa Clause",
+          "year": 1994,
+          "imdbId": "tt0111070",
+          "tmdbId": "movie/11395"
         },
         {
           "rank": 16,
@@ -527,24 +527,24 @@
           "rank": 18,
           "type": "movie",
           "typeRank": 9,
-          "title": "How the Grinch Stole Christmas",
-          "year": 2000,
-          "imdbId": "tt0170016",
-          "tmdbId": "movie/8871"
+          "title": "Shang-Chi and the Legend of the Ten Rings",
+          "year": 2021,
+          "imdbId": "tt9376612",
+          "tmdbId": "movie/566525"
         },
         {
           "rank": 19,
           "type": "movie",
           "typeRank": 10,
-          "title": "Diary of a Wimpy Kid Christmas: Cabin Fever",
-          "year": 2023,
-          "imdbId": "tt29033964",
-          "tmdbId": "movie/1123093"
+          "title": "How the Grinch Stole Christmas",
+          "year": 2000,
+          "imdbId": "tt0170016",
+          "tmdbId": "movie/8871"
         }
       ]
     },
     "hbo": {
-      "fetchedAt": "2026-12-15T03:36:09+00:00",
+      "fetchedAt": "2026-12-16T02:56:27+00:00",
       "items": [
         {
           "rank": 1,
@@ -702,34 +702,34 @@
       ]
     },
     "apple": {
-      "fetchedAt": "2026-12-15T03:36:09+00:00",
+      "fetchedAt": "2026-12-16T02:56:27+00:00",
       "items": [
         {
           "rank": 1,
           "type": "series",
           "typeRank": 1,
+          "title": "TIMBERLAKE",
+          "year": 2026,
+          "imdbId": "tt52101992",
+          "tmdbId": "tv/343253"
+        },
+        {
+          "rank": 2,
+          "type": "series",
+          "typeRank": 2,
           "title": "Nocturne",
           "year": 2026,
           "imdbId": "tt26598805",
           "tmdbId": "tv/292741"
         },
         {
-          "rank": 2,
-          "type": "series",
-          "typeRank": 2,
-          "title": "Timberlake",
-          "year": 2026,
-          "imdbId": "tt52101992",
-          "tmdbId": "tv/343253"
-        },
-        {
           "rank": 3,
           "type": "series",
           "typeRank": 3,
-          "title": "Stick",
-          "year": 2025,
-          "imdbId": "tt31710249",
-          "tmdbId": "tv/248830"
+          "title": "Ted Lasso",
+          "year": 2020,
+          "imdbId": "tt10986410",
+          "tmdbId": "tv/97546"
         },
         {
           "rank": 4,
@@ -744,10 +744,10 @@
           "rank": 5,
           "type": "series",
           "typeRank": 5,
-          "title": "Ted Lasso",
-          "year": 2020,
-          "imdbId": "tt10986410",
-          "tmdbId": "tv/97546"
+          "title": "Stick",
+          "year": 2025,
+          "imdbId": "tt31710249",
+          "tmdbId": "tv/248830"
         },
         {
           "rank": 6,
