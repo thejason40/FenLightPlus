@@ -1,13 +1,13 @@
 {
   "country": "de",
-  "generatedAt": "2026-12-16T02:56:27+00:00",
+  "generatedAt": "2026-12-16T17:57:13+00:00",
   "attribution": {
     "text": "Streaming data by Movie of the Night (Streaming Availability API)",
     "url": "https://www.movieofthenight.com/about/api"
   },
   "services": {
     "netflix": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
@@ -174,7 +174,7 @@
       ]
     },
     "prime": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
@@ -332,25 +332,25 @@
       ]
     },
     "disney": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
           "type": "series",
           "typeRank": 1,
-          "title": "Percy Jackson and the Olympians",
-          "year": 2023,
-          "imdbId": "tt12324366",
-          "tmdbId": "tv/103540"
+          "title": "Only Murders in the Building",
+          "year": 2021,
+          "imdbId": "tt11691774",
+          "tmdbId": "tv/107113"
         },
         {
           "rank": 2,
           "type": "series",
           "typeRank": 2,
-          "title": "9-1-1: Nashville",
-          "year": 2025,
-          "imdbId": "tt33550053",
-          "tmdbId": "tv/284838"
+          "title": "Percy Jackson and the Olympians",
+          "year": 2023,
+          "imdbId": "tt12324366",
+          "tmdbId": "tv/103540"
         },
         {
           "rank": 3,
@@ -365,10 +365,10 @@
           "rank": 4,
           "type": "series",
           "typeRank": 4,
-          "title": "Only Murders in the Building",
-          "year": 2021,
-          "imdbId": "tt11691774",
-          "tmdbId": "tv/107113"
+          "title": "9-1-1: Nashville",
+          "year": 2025,
+          "imdbId": "tt33550053",
+          "tmdbId": "tv/284838"
         },
         {
           "rank": 5,
@@ -383,46 +383,46 @@
           "rank": 6,
           "type": "series",
           "typeRank": 6,
-          "title": "Tracker",
-          "year": 2024,
-          "imdbId": "tt13875494",
-          "tmdbId": "tv/211288"
-        },
-        {
-          "rank": 7,
-          "type": "series",
-          "typeRank": 7,
           "title": "VisionQuest",
           "year": 2026,
           "imdbId": "tt23112594",
           "tmdbId": "tv/213375"
         },
         {
+          "rank": 7,
+          "type": "series",
+          "typeRank": 7,
+          "title": "Tracker",
+          "year": 2024,
+          "imdbId": "tt13875494",
+          "tmdbId": "tv/211288"
+        },
+        {
           "rank": 8,
           "type": "series",
           "typeRank": 8,
-          "title": "Family Guy",
-          "year": 1999,
-          "imdbId": "tt0182576",
-          "tmdbId": "tv/1434"
-        },
-        {
-          "rank": 9,
-          "type": "series",
-          "typeRank": 9,
           "title": "Loki",
           "year": 2021,
           "imdbId": "tt9140554",
           "tmdbId": "tv/84958"
         },
         {
+          "rank": 9,
+          "type": "series",
+          "typeRank": 9,
+          "title": "Family Guy",
+          "year": 1999,
+          "imdbId": "tt0182576",
+          "tmdbId": "tv/1434"
+        },
+        {
           "rank": 10,
           "type": "series",
           "typeRank": 10,
-          "title": "American Horror Story",
-          "year": 2011,
-          "imdbId": "tt1844624",
-          "tmdbId": "tv/1413"
+          "title": "Charmed",
+          "year": 1998,
+          "imdbId": "tt0158552",
+          "tmdbId": "tv/1981"
         },
         {
           "rank": 11,
@@ -464,10 +464,10 @@
           "rank": 15,
           "type": "movie",
           "typeRank": 5,
-          "title": "Recep Ivedik 8: On Tab",
-          "year": 2026,
-          "imdbId": "tt38950598",
-          "tmdbId": "movie/1584720"
+          "title": "Thunderbolts*",
+          "year": 2025,
+          "imdbId": "tt20969586",
+          "tmdbId": "movie/986056"
         },
         {
           "rank": 16,
@@ -482,42 +482,42 @@
           "rank": 17,
           "type": "movie",
           "typeRank": 7,
-          "title": "Thunderbolts*",
-          "year": 2025,
-          "imdbId": "tt20969586",
-          "tmdbId": "movie/986056"
-        },
-        {
-          "rank": 18,
-          "type": "movie",
-          "typeRank": 8,
           "title": "Jumanji: Welcome to the Jungle",
           "year": 2017,
           "imdbId": "tt2283362",
           "tmdbId": "movie/353486"
         },
         {
+          "rank": 18,
+          "type": "movie",
+          "typeRank": 8,
+          "title": "Avengers: Infinity War",
+          "year": 2018,
+          "imdbId": "tt4154756",
+          "tmdbId": "movie/299536"
+        },
+        {
           "rank": 19,
           "type": "movie",
           "typeRank": 9,
-          "title": "The Santa Clause",
-          "year": 1994,
-          "imdbId": "tt0111070",
-          "tmdbId": "movie/11395"
+          "title": "Frozen",
+          "year": 2013,
+          "imdbId": "tt2294629",
+          "tmdbId": "movie/109445"
         },
         {
           "rank": 20,
           "type": "movie",
           "typeRank": 10,
-          "title": "Frozen",
-          "year": 2013,
-          "imdbId": "tt2294629",
-          "tmdbId": "movie/109445"
+          "title": "Recep Ivedik 8: On Tab",
+          "year": 2026,
+          "imdbId": "tt38950598",
+          "tmdbId": "movie/1584720"
         }
       ]
     },
     "hbo": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
@@ -684,7 +684,7 @@
       ]
     },
     "apple": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
@@ -708,55 +708,55 @@
           "rank": 3,
           "type": "series",
           "typeRank": 3,
-          "title": "TIMBERLAKE",
-          "year": 2026,
-          "imdbId": "tt52101992",
-          "tmdbId": "tv/343253"
-        },
-        {
-          "rank": 4,
-          "type": "series",
-          "typeRank": 4,
-          "title": "12 12 12",
-          "year": 2026,
-          "imdbId": "tt32375763",
-          "tmdbId": "tv/254630"
-        },
-        {
-          "rank": 5,
-          "type": "series",
-          "typeRank": 5,
           "title": "Bad Monkey",
           "year": 2024,
           "imdbId": "tt15203646",
           "tmdbId": "tv/130853"
         },
         {
+          "rank": 4,
+          "type": "series",
+          "typeRank": 4,
+          "title": "TIMBERLAKE",
+          "year": 2026,
+          "imdbId": "tt52101992",
+          "tmdbId": "tv/343253"
+        },
+        {
+          "rank": 5,
+          "type": "series",
+          "typeRank": 5,
+          "title": "12 12 12",
+          "year": 2026,
+          "imdbId": "tt32375763",
+          "tmdbId": "tv/254630"
+        },
+        {
           "rank": 6,
           "type": "series",
           "typeRank": 6,
+          "title": "Stick",
+          "year": 2025,
+          "imdbId": "tt31710249",
+          "tmdbId": "tv/248830"
+        },
+        {
+          "rank": 7,
+          "type": "series",
+          "typeRank": 7,
           "title": "Slow Horses",
           "year": 2022,
           "imdbId": "tt5875444",
           "tmdbId": "tv/95480"
         },
         {
-          "rank": 7,
+          "rank": 8,
           "type": "series",
-          "typeRank": 7,
+          "typeRank": 8,
           "title": "Silo",
           "year": 2023,
           "imdbId": "tt14688458",
           "tmdbId": "tv/125988"
-        },
-        {
-          "rank": 8,
-          "type": "series",
-          "typeRank": 8,
-          "title": "Stick",
-          "year": 2025,
-          "imdbId": "tt31710249",
-          "tmdbId": "tv/248830"
         },
         {
           "rank": 9,

@@ -1,13 +1,13 @@
 {
   "country": "th",
-  "generatedAt": "2026-12-16T02:56:27+00:00",
+  "generatedAt": "2026-12-16T17:57:13+00:00",
   "attribution": {
     "text": "Streaming data by Movie of the Night (Streaming Availability API)",
     "url": "https://www.movieofthenight.com/about/api"
   },
   "services": {
     "netflix": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
@@ -183,7 +183,7 @@
       ]
     },
     "prime": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
@@ -341,7 +341,7 @@
       ]
     },
     "hbo": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
@@ -526,7 +526,7 @@
       ]
     },
     "apple": {
-      "fetchedAt": "2026-12-16T02:56:27+00:00",
+      "fetchedAt": "2026-12-16T17:57:13+00:00",
       "items": [
         {
           "rank": 1,
@@ -550,22 +550,13 @@
           "rank": 3,
           "type": "series",
           "typeRank": 2,
-          "title": "TIMBERLAKE",
-          "year": 2026,
-          "imdbId": "tt52101992",
-          "tmdbId": "tv/343253"
-        },
-        {
-          "rank": 4,
-          "type": "series",
-          "typeRank": 3,
           "title": "Monarch: Legacy of Monsters",
           "year": 2023,
           "imdbId": "tt17220216",
           "tmdbId": "tv/202411"
         },
         {
-          "rank": 5,
+          "rank": 4,
           "type": "movie",
           "typeRank": 2,
           "title": "Eternity",
@@ -574,16 +565,16 @@
           "tmdbId": "movie/1259102"
         },
         {
-          "rank": 6,
-          "type": "movie",
+          "rank": 5,
+          "type": "series",
           "typeRank": 3,
-          "title": "A Charlie Brown Christmas",
-          "year": 1965,
-          "imdbId": "tt0059026",
-          "tmdbId": "movie/13187"
+          "title": "TIMBERLAKE",
+          "year": 2026,
+          "imdbId": "tt52101992",
+          "tmdbId": "tv/343253"
         },
         {
-          "rank": 7,
+          "rank": 6,
           "type": "series",
           "typeRank": 4,
           "title": "Silo",
@@ -592,34 +583,34 @@
           "tmdbId": "tv/125988"
         },
         {
+          "rank": 7,
+          "type": "movie",
+          "typeRank": 3,
+          "title": "A Charlie Brown Christmas",
+          "year": 1965,
+          "imdbId": "tt0059026",
+          "tmdbId": "movie/13187"
+        },
+        {
           "rank": 8,
           "type": "movie",
           "typeRank": 4,
-          "title": "Luck",
-          "year": 2022,
-          "imdbId": "tt7214954",
-          "tmdbId": "movie/585511"
-        },
-        {
-          "rank": 9,
-          "type": "movie",
-          "typeRank": 5,
-          "title": "Snoopy Presents: 12 Days of Snoopy",
-          "year": 2026,
-          "imdbId": "tt47791876",
-          "tmdbId": "movie/1780407"
-        },
-        {
-          "rank": 10,
-          "type": "movie",
-          "typeRank": 6,
           "title": "The Gorge",
           "year": 2025,
           "imdbId": "tt13654226",
           "tmdbId": "movie/950396"
         },
         {
-          "rank": 11,
+          "rank": 9,
+          "type": "movie",
+          "typeRank": 5,
+          "title": "Luck",
+          "year": 2022,
+          "imdbId": "tt7214954",
+          "tmdbId": "movie/585511"
+        },
+        {
+          "rank": 10,
           "type": "series",
           "typeRank": 5,
           "title": "Ted Lasso",
@@ -628,13 +619,22 @@
           "tmdbId": "tv/97546"
         },
         {
-          "rank": 12,
+          "rank": 11,
           "type": "series",
           "typeRank": 6,
-          "title": "See",
-          "year": 2019,
-          "imdbId": "tt7949218",
-          "tmdbId": "tv/80752"
+          "title": "Stick",
+          "year": 2025,
+          "imdbId": "tt31710249",
+          "tmdbId": "tv/248830"
+        },
+        {
+          "rank": 12,
+          "type": "movie",
+          "typeRank": 6,
+          "title": "Snoopy Presents: 12 Days of Snoopy",
+          "year": 2026,
+          "imdbId": "tt47791876",
+          "tmdbId": "movie/1780407"
         },
         {
           "rank": 13,
@@ -658,10 +658,10 @@
           "rank": 15,
           "type": "series",
           "typeRank": 8,
-          "title": "Foundation",
-          "year": 2021,
-          "imdbId": "tt0804484",
-          "tmdbId": "tv/93740"
+          "title": "See",
+          "year": 2019,
+          "imdbId": "tt7949218",
+          "tmdbId": "tv/80752"
         },
         {
           "rank": 16,
@@ -676,19 +676,19 @@
           "rank": 17,
           "type": "series",
           "typeRank": 9,
-          "title": "Stick",
-          "year": 2025,
-          "imdbId": "tt31710249",
-          "tmdbId": "tv/248830"
+          "title": "Foundation",
+          "year": 2021,
+          "imdbId": "tt0804484",
+          "tmdbId": "tv/93740"
         },
         {
           "rank": 18,
           "type": "movie",
           "typeRank": 9,
-          "title": "Fraggle Rock: A Holiday Gift",
+          "title": "Way of the Warrior Kid",
           "year": 2026,
-          "imdbId": "tt50901529",
-          "tmdbId": "movie/1801852"
+          "imdbId": "tt32213169",
+          "tmdbId": "movie/1280115"
         },
         {
           "rank": 19,
@@ -703,10 +703,10 @@
           "rank": 20,
           "type": "movie",
           "typeRank": 10,
-          "title": "Way of the Warrior Kid",
-          "year": 2026,
-          "imdbId": "tt32213169",
-          "tmdbId": "movie/1280115"
+          "title": "Finch",
+          "year": 2021,
+          "imdbId": "tt3420504",
+          "tmdbId": "movie/522402"
         }
       ]
     }
