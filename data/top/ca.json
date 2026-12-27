@@ -1,13 +1,13 @@
 {
   "country": "ca",
-  "generatedAt": "2026-12-26T14:09:49+00:00",
+  "generatedAt": "2026-12-27T14:33:58+00:00",
   "attribution": {
     "text": "Streaming data by Movie of the Night (Streaming Availability API)",
     "url": "https://www.movieofthenight.com/about/api"
   },
   "services": {
     "netflix": {
-      "fetchedAt": "2026-12-26T14:09:49+00:00",
+      "fetchedAt": "2026-12-27T14:33:58+00:00",
       "items": [
         {
           "rank": 1,
@@ -20,6 +20,15 @@
         },
         {
           "rank": 2,
+          "type": "series",
+          "typeRank": 2,
+          "title": "WWE Friday Night SmackDown",
+          "year": 1999,
+          "imdbId": "tt0227972",
+          "tmdbId": "tv/1549"
+        },
+        {
+          "rank": 3,
           "type": "movie",
           "typeRank": 1,
           "title": "The Grinch",
@@ -28,7 +37,7 @@
           "tmdbId": "movie/360920"
         },
         {
-          "rank": 3,
+          "rank": 4,
           "type": "movie",
           "typeRank": 2,
           "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
@@ -37,7 +46,7 @@
           "tmdbId": "movie/1457866"
         },
         {
-          "rank": 4,
+          "rank": 5,
           "type": "movie",
           "typeRank": 3,
           "title": "Regretting You",
@@ -46,153 +55,144 @@
           "tmdbId": "movie/1327862"
         },
         {
-          "rank": 5,
-          "type": "movie",
-          "typeRank": 4,
-          "title": "Fred Claus",
-          "year": 2007,
-          "imdbId": "tt0486583",
-          "tmdbId": "movie/5375"
-        },
-        {
           "rank": 6,
           "type": "movie",
-          "typeRank": 5,
-          "title": "The Christmas Chronicles",
-          "year": 2018,
-          "imdbId": "tt2990140",
-          "tmdbId": "movie/527435"
-        },
-        {
-          "rank": 7,
-          "type": "series",
-          "typeRank": 2,
-          "title": "Raising the Cannons",
-          "year": 2026,
-          "imdbId": "tt43098190",
-          "tmdbId": "tv/342511"
-        },
-        {
-          "rank": 8,
-          "type": "series",
-          "typeRank": 3,
-          "title": "Goliath",
-          "year": 2016,
-          "imdbId": "tt4687880",
-          "tmdbId": "tv/67384"
-        },
-        {
-          "rank": 9,
-          "type": "movie",
-          "typeRank": 6,
-          "title": "Gabriel Iglesias: Legend of Fluffy",
-          "year": 2025,
-          "imdbId": "tt34981200",
-          "tmdbId": "movie/1404382"
-        },
-        {
-          "rank": 10,
-          "type": "series",
           "typeRank": 4,
-          "title": "The Murder of JonBenét Ramsey",
-          "year": 2026,
-          "imdbId": "tt31614143",
-          "tmdbId": "tv/270596"
-        },
-        {
-          "rank": 11,
-          "type": "movie",
-          "typeRank": 7,
-          "title": "Oz Pearlman: Magic of the Mind",
-          "year": 2026,
-          "imdbId": "tt42003594",
-          "tmdbId": "movie/1888314"
-        },
-        {
-          "rank": 12,
-          "type": "movie",
-          "typeRank": 8,
-          "title": "The Boss Baby: Christmas Bonus",
-          "year": 2022,
-          "imdbId": "tt23546646",
-          "tmdbId": "movie/1045944"
-        },
-        {
-          "rank": 13,
-          "type": "series",
-          "typeRank": 5,
-          "title": "FROM",
-          "year": 2022,
-          "imdbId": "tt9813792",
-          "tmdbId": "tv/124364"
-        },
-        {
-          "rank": 14,
-          "type": "movie",
-          "typeRank": 9,
-          "title": "Trust",
-          "year": 2025,
-          "imdbId": "tt31314745",
-          "tmdbId": "movie/1244953"
-        },
-        {
-          "rank": 15,
-          "type": "series",
-          "typeRank": 6,
-          "title": "Unaccustomed Earth",
-          "year": 2026,
-          "imdbId": "tt36634761",
-          "tmdbId": "tv/289729"
-        },
-        {
-          "rank": 16,
-          "type": "movie",
-          "typeRank": 10,
           "title": "Give Me Some Sugah",
           "year": 2026,
           "imdbId": "tt38884617",
           "tmdbId": "movie/1559982"
         },
         {
-          "rank": 17,
+          "rank": 7,
           "type": "movie",
-          "typeRank": 11,
+          "typeRank": 5,
+          "title": "Fred Claus",
+          "year": 2007,
+          "imdbId": "tt0486583",
+          "tmdbId": "movie/5375"
+        },
+        {
+          "rank": 8,
+          "type": "series",
+          "typeRank": 3,
+          "title": "Raising the Cannons",
+          "year": 2026,
+          "imdbId": "tt43098190",
+          "tmdbId": "tv/342511"
+        },
+        {
+          "rank": 9,
+          "type": "movie",
+          "typeRank": 6,
           "title": "Ray Gunn",
           "year": 2026,
           "imdbId": "tt18270542",
           "tmdbId": "movie/940009"
         },
         {
-          "rank": 18,
+          "rank": 10,
+          "type": "series",
+          "typeRank": 4,
+          "title": "Goliath",
+          "year": 2016,
+          "imdbId": "tt4687880",
+          "tmdbId": "tv/67384"
+        },
+        {
+          "rank": 11,
           "type": "movie",
-          "typeRank": 12,
+          "typeRank": 7,
+          "title": "Trust",
+          "year": 2025,
+          "imdbId": "tt31314745",
+          "tmdbId": "movie/1244953"
+        },
+        {
+          "rank": 12,
+          "type": "movie",
+          "typeRank": 8,
+          "title": "Gabriel Iglesias: Legend of Fluffy",
+          "year": 2025,
+          "imdbId": "tt34981200",
+          "tmdbId": "movie/1404382"
+        },
+        {
+          "rank": 13,
+          "type": "movie",
+          "typeRank": 9,
+          "title": "The Christmas Chronicles",
+          "year": 2018,
+          "imdbId": "tt2990140",
+          "tmdbId": "movie/527435"
+        },
+        {
+          "rank": 14,
+          "type": "series",
+          "typeRank": 5,
+          "title": "The Murder of JonBenét Ramsey",
+          "year": 2026,
+          "imdbId": "tt31614143",
+          "tmdbId": "tv/270596"
+        },
+        {
+          "rank": 15,
+          "type": "movie",
+          "typeRank": 10,
           "title": "Four Christmases",
           "year": 2008,
           "imdbId": "tt0369436",
           "tmdbId": "movie/12193"
         },
         {
-          "rank": 19,
+          "rank": 16,
+          "type": "series",
+          "typeRank": 6,
+          "title": "FROM",
+          "year": 2022,
+          "imdbId": "tt9813792",
+          "tmdbId": "tv/124364"
+        },
+        {
+          "rank": 17,
           "type": "movie",
-          "typeRank": 13,
+          "typeRank": 11,
           "title": "The Holiday",
           "year": 2006,
           "imdbId": "tt0457939",
           "tmdbId": "movie/1581"
+        },
+        {
+          "rank": 18,
+          "type": "movie",
+          "typeRank": 12,
+          "title": "Oz Pearlman: Magic of the Mind",
+          "year": 2026,
+          "imdbId": "tt42003594",
+          "tmdbId": "movie/1888314"
+        },
+        {
+          "rank": 19,
+          "type": "series",
+          "typeRank": 7,
+          "title": "Trinity",
+          "year": 2026,
+          "imdbId": "tt37433759",
+          "tmdbId": "tv/294607"
         }
       ]
     },
     "prime": {
-      "fetchedAt": "2026-12-26T14:09:49+00:00",
+      "fetchedAt": "2026-12-27T14:33:58+00:00",
       "items": [
         {
           "rank": 1,
           "type": "movie",
           "typeRank": 1,
-          "title": "Elf",
-          "year": 2003,
-          "imdbId": "tt0319343",
-          "tmdbId": "movie/10719"
+          "title": "Verity",
+          "year": 2026,
+          "imdbId": "tt32261958",
+          "tmdbId": "movie/1283515"
         },
         {
           "rank": 2,
@@ -207,49 +207,13 @@
           "rank": 3,
           "type": "movie",
           "typeRank": 3,
-          "title": "Verity",
-          "year": 2026,
-          "imdbId": "tt32261958",
-          "tmdbId": "movie/1283515"
+          "title": "Elf",
+          "year": 2003,
+          "imdbId": "tt0319343",
+          "tmdbId": "movie/10719"
         },
         {
           "rank": 4,
-          "type": "movie",
-          "typeRank": 4,
-          "title": "The Polar Express",
-          "year": 2004,
-          "imdbId": "tt0338348",
-          "tmdbId": "movie/5255"
-        },
-        {
-          "rank": 5,
-          "type": "movie",
-          "typeRank": 5,
-          "title": "A Christmas Story",
-          "year": 1983,
-          "imdbId": "tt0085334",
-          "tmdbId": "movie/850"
-        },
-        {
-          "rank": 6,
-          "type": "movie",
-          "typeRank": 6,
-          "title": "Red One",
-          "year": 2024,
-          "imdbId": "tt14948432",
-          "tmdbId": "movie/845781"
-        },
-        {
-          "rank": 7,
-          "type": "movie",
-          "typeRank": 7,
-          "title": "Clashing Through the Snow",
-          "year": 2026,
-          "imdbId": "tt39316936",
-          "tmdbId": "movie/1611767"
-        },
-        {
-          "rank": 8,
           "type": "series",
           "typeRank": 1,
           "title": "Beast Games",
@@ -258,18 +222,54 @@
           "tmdbId": "tv/249522"
         },
         {
-          "rank": 9,
-          "type": "series",
-          "typeRank": 2,
-          "title": "Maxton Hall – The World Between Us",
+          "rank": 5,
+          "type": "movie",
+          "typeRank": 4,
+          "title": "Clashing Through the Snow",
+          "year": 2026,
+          "imdbId": "tt39316936",
+          "tmdbId": "movie/1611767"
+        },
+        {
+          "rank": 6,
+          "type": "movie",
+          "typeRank": 5,
+          "title": "Red One",
           "year": 2024,
-          "imdbId": "tt27792190",
-          "tmdbId": "tv/250670"
+          "imdbId": "tt14948432",
+          "tmdbId": "movie/845781"
+        },
+        {
+          "rank": 7,
+          "type": "movie",
+          "typeRank": 6,
+          "title": "The Rivals of Amziah King",
+          "year": 2026,
+          "imdbId": "tt27706593",
+          "tmdbId": "movie/1124142"
+        },
+        {
+          "rank": 8,
+          "type": "movie",
+          "typeRank": 7,
+          "title": "A Christmas Story",
+          "year": 1983,
+          "imdbId": "tt0085334",
+          "tmdbId": "movie/850"
+        },
+        {
+          "rank": 9,
+          "type": "movie",
+          "typeRank": 8,
+          "title": "The Polar Express",
+          "year": 2004,
+          "imdbId": "tt0338348",
+          "tmdbId": "movie/5255"
         },
         {
           "rank": 10,
           "type": "series",
-          "typeRank": 3,
+          "typeRank": 2,
           "title": "The Lord of the Rings: The Rings of Power",
           "year": 2022,
           "imdbId": "tt7631058",
@@ -278,6 +278,15 @@
         {
           "rank": 11,
           "type": "series",
+          "typeRank": 3,
+          "title": "Maxton Hall – The World Between Us",
+          "year": 2024,
+          "imdbId": "tt27792190",
+          "tmdbId": "tv/250670"
+        },
+        {
+          "rank": 12,
+          "type": "series",
           "typeRank": 4,
           "title": "Blade Runner 2099",
           "year": 2026,
@@ -285,18 +294,9 @@
           "tmdbId": "tv/171802"
         },
         {
-          "rank": 12,
-          "type": "series",
-          "typeRank": 5,
-          "title": "Reacher",
-          "year": 2022,
-          "imdbId": "tt9288030",
-          "tmdbId": "tv/108978"
-        },
-        {
           "rank": 13,
           "type": "series",
-          "typeRank": 6,
+          "typeRank": 5,
           "title": "Millionaire Murders",
           "year": 2025,
           "imdbId": "tt36473786",
@@ -305,6 +305,15 @@
         {
           "rank": 14,
           "type": "series",
+          "typeRank": 6,
+          "title": "Reacher",
+          "year": 2022,
+          "imdbId": "tt9288030",
+          "tmdbId": "tv/108978"
+        },
+        {
+          "rank": 15,
+          "type": "series",
           "typeRank": 7,
           "title": "Off Campus",
           "year": 2026,
@@ -312,18 +321,9 @@
           "tmdbId": "tv/273240"
         },
         {
-          "rank": 15,
-          "type": "series",
-          "typeRank": 8,
-          "title": "Panchayat",
-          "year": 2020,
-          "imdbId": "tt12004706",
-          "tmdbId": "tv/101352"
-        },
-        {
           "rank": 16,
           "type": "series",
-          "typeRank": 9,
+          "typeRank": 8,
           "title": "The Terminal List",
           "year": 2022,
           "imdbId": "tt11743610",
@@ -331,17 +331,26 @@
         },
         {
           "rank": 17,
+          "type": "series",
+          "typeRank": 9,
+          "title": "Neagley",
+          "year": 2026,
+          "imdbId": "tt33539520",
+          "tmdbId": "tv/273207"
+        },
+        {
+          "rank": 18,
           "type": "movie",
-          "typeRank": 8,
-          "title": "The Grinch",
-          "year": 2018,
-          "imdbId": "tt2709692",
-          "tmdbId": "movie/360920"
+          "typeRank": 9,
+          "title": "Spa Weekend",
+          "year": 2026,
+          "imdbId": "tt33305867",
+          "tmdbId": "movie/1341138"
         }
       ]
     },
     "disney": {
-      "fetchedAt": "2026-12-26T14:09:49+00:00",
+      "fetchedAt": "2026-12-27T14:33:58+00:00",
       "items": [
         {
           "rank": 1,
@@ -499,7 +508,7 @@
       ]
     },
     "apple": {
-      "fetchedAt": "2026-12-26T14:09:49+00:00",
+      "fetchedAt": "2026-12-27T14:33:58+00:00",
       "items": [
         {
           "rank": 1,
@@ -684,7 +693,7 @@
       ]
     },
     "crave": {
-      "fetchedAt": "2026-12-26T14:09:49+00:00",
+      "fetchedAt": "2026-12-27T14:33:58+00:00",
       "items": [
         {
           "rank": 1,
@@ -706,6 +715,15 @@
         },
         {
           "rank": 3,
+          "type": "series",
+          "typeRank": 3,
+          "title": "Yellowjackets",
+          "year": 2021,
+          "imdbId": "tt11041332",
+          "tmdbId": "tv/117488"
+        },
+        {
+          "rank": 4,
           "type": "movie",
           "typeRank": 1,
           "title": "Christmas with the Kranks",
@@ -714,7 +732,7 @@
           "tmdbId": "movie/13673"
         },
         {
-          "rank": 4,
+          "rank": 5,
           "type": "movie",
           "typeRank": 2,
           "title": "How the Grinch Stole Christmas",
@@ -723,40 +741,31 @@
           "tmdbId": "movie/8871"
         },
         {
-          "rank": 5,
+          "rank": 6,
           "type": "movie",
           "typeRank": 3,
+          "title": "Harry Potter and the Philosopher's Stone",
+          "year": 2001,
+          "imdbId": "tt0241527",
+          "tmdbId": "movie/671"
+        },
+        {
+          "rank": 7,
+          "type": "movie",
+          "typeRank": 4,
           "title": "Love Actually",
           "year": 2003,
           "imdbId": "tt0314331",
           "tmdbId": "movie/508"
         },
         {
-          "rank": 6,
+          "rank": 8,
           "type": "movie",
-          "typeRank": 4,
+          "typeRank": 5,
           "title": "The Night Before",
           "year": 2015,
           "imdbId": "tt3530002",
           "tmdbId": "movie/296100"
-        },
-        {
-          "rank": 7,
-          "type": "series",
-          "typeRank": 3,
-          "title": "The Advent Calendar",
-          "year": 2026,
-          "imdbId": "tt39075924",
-          "tmdbId": "tv/344334"
-        },
-        {
-          "rank": 8,
-          "type": "movie",
-          "typeRank": 5,
-          "title": "Harry Potter and the Philosopher's Stone",
-          "year": 2001,
-          "imdbId": "tt0241527",
-          "tmdbId": "movie/671"
         },
         {
           "rank": 9,
