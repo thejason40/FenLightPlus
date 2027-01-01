@@ -1,25 +1,16 @@
 {
   "country": "gb",
-  "generatedAt": "2026-12-31T15:16:23+00:00",
+  "generatedAt": "2027-01-01T15:48:48+00:00",
   "attribution": {
     "text": "Streaming data by Movie of the Night (Streaming Availability API)",
     "url": "https://www.movieofthenight.com/about/api"
   },
   "services": {
     "netflix": {
-      "fetchedAt": "2026-12-31T15:16:23+00:00",
+      "fetchedAt": "2027-01-01T15:48:48+00:00",
       "items": [
         {
           "rank": 1,
-          "type": "series",
-          "typeRank": 1,
-          "title": "Emily in Paris",
-          "year": 2020,
-          "imdbId": "tt8962124",
-          "tmdbId": "tv/82596"
-        },
-        {
-          "rank": 2,
           "type": "movie",
           "typeRank": 1,
           "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
@@ -28,9 +19,18 @@
           "tmdbId": "movie/1457866"
         },
         {
+          "rank": 2,
+          "type": "movie",
+          "typeRank": 2,
+          "title": "Gremlins",
+          "year": 1984,
+          "imdbId": "tt0087363",
+          "tmdbId": "movie/927"
+        },
+        {
           "rank": 3,
           "type": "series",
-          "typeRank": 2,
+          "typeRank": 1,
           "title": "He Said, She Said: Till Death Do Us Part",
           "year": 2026,
           "imdbId": "tt49691783",
@@ -38,42 +38,24 @@
         },
         {
           "rank": 4,
-          "type": "series",
-          "typeRank": 3,
-          "title": "Goliath",
-          "year": 2016,
-          "imdbId": "tt4687880",
-          "tmdbId": "tv/67384"
-        },
-        {
-          "rank": 5,
           "type": "movie",
-          "typeRank": 2,
+          "typeRank": 3,
           "title": "Novocaine",
           "year": 2025,
           "imdbId": "tt29603959",
           "tmdbId": "movie/1195506"
         },
         {
-          "rank": 6,
-          "type": "movie",
-          "typeRank": 3,
-          "title": "The Grinch",
-          "year": 2018,
-          "imdbId": "tt2709692",
-          "tmdbId": "movie/360920"
-        },
-        {
-          "rank": 7,
+          "rank": 5,
           "type": "series",
-          "typeRank": 4,
-          "title": "Raising the Cannons",
-          "year": 2026,
-          "imdbId": "tt43098190",
-          "tmdbId": "tv/342511"
+          "typeRank": 2,
+          "title": "Emily in Paris",
+          "year": 2020,
+          "imdbId": "tt8962124",
+          "tmdbId": "tv/82596"
         },
         {
-          "rank": 8,
+          "rank": 6,
           "type": "movie",
           "typeRank": 4,
           "title": "Bad Day",
@@ -82,27 +64,45 @@
           "tmdbId": "movie/1515392"
         },
         {
-          "rank": 9,
+          "rank": 7,
           "type": "movie",
           "typeRank": 5,
+          "title": "Sonic the Hedgehog 2",
+          "year": 2022,
+          "imdbId": "tt12412888",
+          "tmdbId": "movie/675353"
+        },
+        {
+          "rank": 8,
+          "type": "series",
+          "typeRank": 3,
+          "title": "Rick and Morty",
+          "year": 2013,
+          "imdbId": "tt2861424",
+          "tmdbId": "tv/60625"
+        },
+        {
+          "rank": 9,
+          "type": "movie",
+          "typeRank": 6,
+          "title": "The Grinch",
+          "year": 2018,
+          "imdbId": "tt2709692",
+          "tmdbId": "movie/360920"
+        },
+        {
+          "rank": 10,
+          "type": "movie",
+          "typeRank": 7,
           "title": "Repentance",
           "year": 2014,
           "imdbId": "tt2012665",
           "tmdbId": "movie/80920"
         },
         {
-          "rank": 10,
-          "type": "movie",
-          "typeRank": 6,
-          "title": "Give Me Some Sugah",
-          "year": 2026,
-          "imdbId": "tt38884617",
-          "tmdbId": "movie/1559982"
-        },
-        {
           "rank": 11,
           "type": "movie",
-          "typeRank": 7,
+          "typeRank": 8,
           "title": "Ray Gunn",
           "year": 2026,
           "imdbId": "tt18270542",
@@ -110,89 +110,89 @@
         },
         {
           "rank": 12,
+          "type": "series",
+          "typeRank": 4,
+          "title": "Goliath",
+          "year": 2016,
+          "imdbId": "tt4687880",
+          "tmdbId": "tv/67384"
+        },
+        {
+          "rank": 13,
           "type": "movie",
-          "typeRank": 8,
+          "typeRank": 9,
+          "title": "Give Me Some Sugah",
+          "year": 2026,
+          "imdbId": "tt38884617",
+          "tmdbId": "movie/1559982"
+        },
+        {
+          "rank": 14,
+          "type": "series",
+          "typeRank": 5,
+          "title": "Apple Tree Yard",
+          "year": 2017,
+          "imdbId": "tt5336698",
+          "tmdbId": "tv/69773"
+        },
+        {
+          "rank": 15,
+          "type": "series",
+          "typeRank": 6,
+          "title": "Raising the Cannons",
+          "year": 2026,
+          "imdbId": "tt43098190",
+          "tmdbId": "tv/342511"
+        },
+        {
+          "rank": 16,
+          "type": "movie",
+          "typeRank": 10,
           "title": "King Arthur: Legend of the Sword",
           "year": 2017,
           "imdbId": "tt1972591",
           "tmdbId": "movie/274857"
         },
         {
-          "rank": 13,
-          "type": "movie",
-          "typeRank": 9,
-          "title": "How to Train Your Dragon: The Hidden World",
-          "year": 2019,
-          "imdbId": "tt2386490",
-          "tmdbId": "movie/166428"
-        },
-        {
-          "rank": 14,
-          "type": "series",
-          "typeRank": 5,
-          "title": "The Murder of JonBenét Ramsey",
-          "year": 2026,
-          "imdbId": "tt31614143",
-          "tmdbId": "tv/270596"
-        },
-        {
-          "rank": 15,
-          "type": "series",
-          "typeRank": 6,
-          "title": "The Hunting Wives",
-          "year": 2025,
-          "imdbId": "tt31038430",
-          "tmdbId": "tv/244447"
-        },
-        {
-          "rank": 16,
-          "type": "movie",
-          "typeRank": 10,
-          "title": "Dune: Part Two",
-          "year": 2024,
-          "imdbId": "tt15239678",
-          "tmdbId": "movie/693134"
-        },
-        {
           "rank": 17,
           "type": "series",
           "typeRank": 7,
-          "title": "Pride and Prejudice",
-          "year": 2026,
-          "imdbId": "tt36475261",
-          "tmdbId": "tv/288672"
+          "title": "Cooper & Fry",
+          "year": 2025,
+          "imdbId": "tt38856763",
+          "tmdbId": "tv/296520"
         },
         {
           "rank": 18,
           "type": "series",
           "typeRank": 8,
-          "title": "FROM",
-          "year": 2022,
-          "imdbId": "tt9813792",
-          "tmdbId": "tv/124364"
-        },
-        {
-          "rank": 19,
-          "type": "series",
-          "typeRank": 9,
           "title": "The Åre Murders",
           "year": 2025,
           "imdbId": "tt23664162",
           "tmdbId": "tv/224021"
         },
         {
+          "rank": 19,
+          "type": "series",
+          "typeRank": 9,
+          "title": "The Murder of JonBenét Ramsey",
+          "year": 2026,
+          "imdbId": "tt31614143",
+          "tmdbId": "tv/270596"
+        },
+        {
           "rank": 20,
           "type": "series",
           "typeRank": 10,
-          "title": "Raw",
-          "year": 1993,
-          "imdbId": "tt0185103",
-          "tmdbId": "tv/4656"
+          "title": "Pride and Prejudice",
+          "year": 2026,
+          "imdbId": "tt36475261",
+          "tmdbId": "tv/288672"
         }
       ]
     },
     "prime": {
-      "fetchedAt": "2026-12-31T15:16:23+00:00",
+      "fetchedAt": "2027-01-01T15:48:48+00:00",
       "items": [
         {
           "rank": 1,
@@ -297,10 +297,10 @@
           "rank": 12,
           "type": "movie",
           "typeRank": 6,
-          "title": "The Beast",
-          "year": 2026,
-          "imdbId": "tt29256561",
-          "tmdbId": "movie/1185344"
+          "title": "A Working Man",
+          "year": 2025,
+          "imdbId": "tt9150192",
+          "tmdbId": "movie/1197306"
         },
         {
           "rank": 13,
@@ -315,10 +315,10 @@
           "rank": 14,
           "type": "movie",
           "typeRank": 7,
-          "title": "A Working Man",
-          "year": 2025,
-          "imdbId": "tt9150192",
-          "tmdbId": "movie/1197306"
+          "title": "The Beast",
+          "year": 2026,
+          "imdbId": "tt29256561",
+          "tmdbId": "movie/1185344"
         },
         {
           "rank": 15,
@@ -355,20 +355,11 @@
           "year": 2004,
           "imdbId": "tt0338348",
           "tmdbId": "movie/5255"
-        },
-        {
-          "rank": 19,
-          "type": "movie",
-          "typeRank": 10,
-          "title": "The Drama",
-          "year": 2026,
-          "imdbId": "tt33071426",
-          "tmdbId": "movie/1325734"
         }
       ]
     },
     "disney": {
-      "fetchedAt": "2026-12-31T15:16:23+00:00",
+      "fetchedAt": "2027-01-01T15:48:48+00:00",
       "items": [
         {
           "rank": 1,
@@ -392,10 +383,10 @@
           "rank": 3,
           "type": "series",
           "typeRank": 2,
-          "title": "Rivals",
+          "title": "Tracker",
           "year": 2024,
-          "imdbId": "tt21906238",
-          "tmdbId": "tv/208921"
+          "imdbId": "tt13875494",
+          "tmdbId": "tv/211288"
         },
         {
           "rank": 4,
@@ -410,141 +401,132 @@
           "rank": 5,
           "type": "series",
           "typeRank": 3,
-          "title": "The Simpsons",
-          "year": 1989,
-          "imdbId": "tt0096697",
-          "tmdbId": "tv/456"
+          "title": "Rivals",
+          "year": 2024,
+          "imdbId": "tt21906238",
+          "tmdbId": "tv/208921"
         },
         {
           "rank": 6,
           "type": "movie",
           "typeRank": 3,
-          "title": "The Avengers",
-          "year": 2012,
-          "imdbId": "tt0848228",
-          "tmdbId": "movie/24428"
-        },
-        {
-          "rank": 7,
-          "type": "series",
-          "typeRank": 4,
-          "title": "Tracker",
-          "year": 2024,
-          "imdbId": "tt13875494",
-          "tmdbId": "tv/211288"
-        },
-        {
-          "rank": 8,
-          "type": "movie",
-          "typeRank": 4,
           "title": "Avengers: Infinity War",
           "year": 2018,
           "imdbId": "tt4154756",
           "tmdbId": "movie/299536"
         },
         {
+          "rank": 7,
+          "type": "series",
+          "typeRank": 4,
+          "title": "The Simpsons",
+          "year": 1989,
+          "imdbId": "tt0096697",
+          "tmdbId": "tv/456"
+        },
+        {
+          "rank": 8,
+          "type": "movie",
+          "typeRank": 4,
+          "title": "The Avengers",
+          "year": 2012,
+          "imdbId": "tt0848228",
+          "tmdbId": "movie/24428"
+        },
+        {
           "rank": 9,
           "type": "series",
           "typeRank": 5,
-          "title": "Animal Oddballs",
-          "year": 2026,
-          "imdbId": "tt50930548",
-          "tmdbId": "tv/343816"
+          "title": "Bluey",
+          "year": 2018,
+          "imdbId": "tt7678620",
+          "tmdbId": "tv/82728"
         },
         {
           "rank": 10,
           "type": "movie",
           "typeRank": 5,
-          "title": "Avengers: Age of Ultron",
-          "year": 2015,
-          "imdbId": "tt2395427",
-          "tmdbId": "movie/99861"
-        },
-        {
-          "rank": 11,
-          "type": "series",
-          "typeRank": 6,
-          "title": "The Kardashians",
-          "year": 2022,
-          "imdbId": "tt15791630",
-          "tmdbId": "tv/154521"
-        },
-        {
-          "rank": 12,
-          "type": "movie",
-          "typeRank": 6,
           "title": "Frozen",
           "year": 2013,
           "imdbId": "tt2294629",
           "tmdbId": "movie/109445"
         },
         {
-          "rank": 13,
+          "rank": 11,
           "type": "series",
-          "typeRank": 7,
-          "title": "Percy Jackson and the Olympians",
-          "year": 2023,
-          "imdbId": "tt12324366",
-          "tmdbId": "tv/103540"
-        },
-        {
-          "rank": 14,
-          "type": "movie",
-          "typeRank": 7,
-          "title": "Thunderbolts*",
-          "year": 2025,
-          "imdbId": "tt20969586",
-          "tmdbId": "movie/986056"
-        },
-        {
-          "rank": 15,
-          "type": "series",
-          "typeRank": 8,
-          "title": "Loki",
-          "year": 2021,
-          "imdbId": "tt9140554",
-          "tmdbId": "tv/84958"
-        },
-        {
-          "rank": 16,
-          "type": "movie",
-          "typeRank": 8,
-          "title": "The Mummy",
-          "year": 1999,
-          "imdbId": "tt0120616",
-          "tmdbId": "movie/564"
-        },
-        {
-          "rank": 17,
-          "type": "series",
-          "typeRank": 9,
-          "title": "Raising Chelsea",
+          "typeRank": 6,
+          "title": "Animal Oddballs",
           "year": 2026,
-          "imdbId": "tt37497791",
-          "tmdbId": "tv/317771"
+          "imdbId": "tt50930548",
+          "tmdbId": "tv/343816"
         },
         {
-          "rank": 18,
+          "rank": 12,
           "type": "movie",
-          "typeRank": 9,
+          "typeRank": 6,
           "title": "Avengers: Endgame",
           "year": 2019,
           "imdbId": "tt4154796",
           "tmdbId": "movie/299534"
         },
         {
-          "rank": 19,
+          "rank": 13,
           "type": "series",
-          "typeRank": 10,
+          "typeRank": 7,
+          "title": "The Lowdown",
+          "year": 2025,
+          "imdbId": "tt31289994",
+          "tmdbId": "tv/273247"
+        },
+        {
+          "rank": 14,
+          "type": "movie",
+          "typeRank": 7,
+          "title": "The Mummy",
+          "year": 1999,
+          "imdbId": "tt0120616",
+          "tmdbId": "movie/564"
+        },
+        {
+          "rank": 15,
+          "type": "series",
+          "typeRank": 8,
+          "title": "Percy Jackson and the Olympians",
+          "year": 2023,
+          "imdbId": "tt12324366",
+          "tmdbId": "tv/103540"
+        },
+        {
+          "rank": 16,
+          "type": "movie",
+          "typeRank": 8,
+          "title": "Avengers: Age of Ultron",
+          "year": 2015,
+          "imdbId": "tt2395427",
+          "tmdbId": "movie/99861"
+        },
+        {
+          "rank": 17,
+          "type": "series",
+          "typeRank": 9,
           "title": "Furious",
           "year": 2026,
           "imdbId": "tt36303968",
           "tmdbId": "tv/287238"
+        },
+        {
+          "rank": 18,
+          "type": "movie",
+          "typeRank": 9,
+          "title": "Thunderbolts*",
+          "year": 2025,
+          "imdbId": "tt20969586",
+          "tmdbId": "movie/986056"
         }
       ]
     },
     "hbo": {
-      "fetchedAt": "2026-12-31T15:16:23+00:00",
+      "fetchedAt": "2027-01-01T15:48:48+00:00",
       "items": [
         {
           "rank": 1,
@@ -559,46 +541,46 @@
           "rank": 2,
           "type": "movie",
           "typeRank": 1,
-          "title": "Harry Potter and the Half-Blood Prince",
-          "year": 2009,
-          "imdbId": "tt0417741",
-          "tmdbId": "movie/767"
+          "title": "Harry Potter and the Deathly Hallows: Part 2",
+          "year": 2011,
+          "imdbId": "tt1201607",
+          "tmdbId": "movie/12445"
         },
         {
           "rank": 3,
-          "type": "series",
+          "type": "movie",
           "typeRank": 2,
-          "title": "The Pitt",
-          "year": 2025,
-          "imdbId": "tt31938062",
-          "tmdbId": "tv/250307"
+          "title": "Harry Potter and the Deathly Hallows: Part 1",
+          "year": 2010,
+          "imdbId": "tt0926084",
+          "tmdbId": "movie/12444"
         },
         {
           "rank": 4,
-          "type": "movie",
+          "type": "series",
           "typeRank": 2,
+          "title": "Sherlock & Daughter",
+          "year": 2025,
+          "imdbId": "tt31322085",
+          "tmdbId": "tv/246461"
+        },
+        {
+          "rank": 5,
+          "type": "movie",
+          "typeRank": 3,
           "title": "Harry Potter and the Philosopher's Stone",
           "year": 2001,
           "imdbId": "tt0241527",
           "tmdbId": "movie/671"
         },
         {
-          "rank": 5,
-          "type": "movie",
-          "typeRank": 3,
-          "title": "Harry Potter and the Chamber of Secrets",
-          "year": 2002,
-          "imdbId": "tt0295297",
-          "tmdbId": "movie/672"
-        },
-        {
           "rank": 6,
           "type": "series",
           "typeRank": 3,
-          "title": "Sherlock & Daughter",
-          "year": 2025,
-          "imdbId": "tt31322085",
-          "tmdbId": "tv/246461"
+          "title": "South Park",
+          "year": 1997,
+          "imdbId": "tt0121955",
+          "tmdbId": "tv/2190"
         },
         {
           "rank": 7,
@@ -613,73 +595,73 @@
           "rank": 8,
           "type": "series",
           "typeRank": 4,
-          "title": "South Park",
-          "year": 1997,
-          "imdbId": "tt0121955",
-          "tmdbId": "tv/2190"
-        },
-        {
-          "rank": 9,
-          "type": "movie",
-          "typeRank": 5,
-          "title": "Harry Potter and the Order of the Phoenix",
-          "year": 2007,
-          "imdbId": "tt0373889",
-          "tmdbId": "movie/675"
-        },
-        {
-          "rank": 10,
-          "type": "series",
-          "typeRank": 5,
           "title": "Silent Night",
           "year": 2026,
           "imdbId": "tt38961437",
           "tmdbId": "tv/305245"
         },
         {
-          "rank": 11,
+          "rank": 9,
           "type": "movie",
-          "typeRank": 6,
-          "title": "Harry Potter and the Goblet of Fire",
-          "year": 2005,
-          "imdbId": "tt0330373",
-          "tmdbId": "movie/674"
+          "typeRank": 5,
+          "title": "Harry Potter and the Chamber of Secrets",
+          "year": 2002,
+          "imdbId": "tt0295297",
+          "tmdbId": "movie/672"
         },
         {
-          "rank": 12,
+          "rank": 10,
           "type": "series",
-          "typeRank": 6,
-          "title": "The Last of Us",
-          "year": 2023,
-          "imdbId": "tt3581920",
-          "tmdbId": "tv/100088"
-        },
-        {
-          "rank": 13,
-          "type": "movie",
-          "typeRank": 7,
-          "title": "Harry Potter and the Deathly Hallows: Part 1",
-          "year": 2010,
-          "imdbId": "tt0926084",
-          "tmdbId": "movie/12444"
-        },
-        {
-          "rank": 14,
-          "type": "series",
-          "typeRank": 7,
+          "typeRank": 5,
           "title": "A Knight of the Seven Kingdoms",
           "year": 2026,
           "imdbId": "tt27497448",
           "tmdbId": "tv/224372"
         },
         {
-          "rank": 15,
+          "rank": 11,
+          "type": "movie",
+          "typeRank": 6,
+          "title": "Harry Potter and the Half-Blood Prince",
+          "year": 2009,
+          "imdbId": "tt0417741",
+          "tmdbId": "movie/767"
+        },
+        {
+          "rank": 12,
+          "type": "series",
+          "typeRank": 6,
+          "title": "Plebs",
+          "year": 2013,
+          "imdbId": "tt2731624",
+          "tmdbId": "tv/46973"
+        },
+        {
+          "rank": 13,
+          "type": "movie",
+          "typeRank": 7,
+          "title": "Harry Potter and the Goblet of Fire",
+          "year": 2005,
+          "imdbId": "tt0330373",
+          "tmdbId": "movie/674"
+        },
+        {
+          "rank": 14,
           "type": "movie",
           "typeRank": 8,
-          "title": "Harry Potter and the Deathly Hallows: Part 2",
-          "year": 2011,
-          "imdbId": "tt1201607",
-          "tmdbId": "movie/12445"
+          "title": "Harry Potter and the Order of the Phoenix",
+          "year": 2007,
+          "imdbId": "tt0373889",
+          "tmdbId": "movie/675"
+        },
+        {
+          "rank": 15,
+          "type": "series",
+          "typeRank": 7,
+          "title": "Body Cam",
+          "year": 2018,
+          "imdbId": "tt9425082",
+          "tmdbId": "tv/91183"
         },
         {
           "rank": 16,
@@ -694,60 +676,60 @@
           "rank": 17,
           "type": "series",
           "typeRank": 8,
-          "title": "Dune: Prophecy",
-          "year": 2024,
-          "imdbId": "tt10466872",
-          "tmdbId": "tv/90228"
+          "title": "Harry Potter: The Official Series Podcast",
+          "year": 2026,
+          "imdbId": "tt54035938",
+          "tmdbId": "tv/346530"
         },
         {
           "rank": 18,
           "type": "movie",
           "typeRank": 10,
-          "title": "Finding Harry: The Craft Behind the Magic",
-          "year": 2026,
-          "imdbId": "tt41368989",
-          "tmdbId": "movie/1662432"
+          "title": "The Lord of the Rings: The Two Towers",
+          "year": 2002,
+          "imdbId": "tt0167261",
+          "tmdbId": "movie/121"
         }
       ]
     },
     "apple": {
-      "fetchedAt": "2026-12-31T15:16:23+00:00",
+      "fetchedAt": "2027-01-01T15:48:48+00:00",
       "items": [
         {
           "rank": 1,
           "type": "series",
           "typeRank": 1,
-          "title": "Stick",
-          "year": 2025,
-          "imdbId": "tt31710249",
-          "tmdbId": "tv/248830"
-        },
-        {
-          "rank": 2,
-          "type": "series",
-          "typeRank": 2,
           "title": "Nocturne",
           "year": 2026,
           "imdbId": "tt26598805",
           "tmdbId": "tv/292741"
         },
         {
+          "rank": 2,
+          "type": "series",
+          "typeRank": 2,
+          "title": "Stick",
+          "year": 2025,
+          "imdbId": "tt31710249",
+          "tmdbId": "tv/248830"
+        },
+        {
           "rank": 3,
           "type": "series",
           "typeRank": 3,
-          "title": "Bad Monkey",
-          "year": 2024,
-          "imdbId": "tt15203646",
-          "tmdbId": "tv/130853"
+          "title": "Slow Horses",
+          "year": 2022,
+          "imdbId": "tt5875444",
+          "tmdbId": "tv/95480"
         },
         {
           "rank": 4,
           "type": "series",
           "typeRank": 4,
-          "title": "Slow Horses",
-          "year": 2022,
-          "imdbId": "tt5875444",
-          "tmdbId": "tv/95480"
+          "title": "Bad Monkey",
+          "year": 2024,
+          "imdbId": "tt15203646",
+          "tmdbId": "tv/130853"
         },
         {
           "rank": 5,
